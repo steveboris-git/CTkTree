@@ -10,12 +10,15 @@ class Shapes:
         def __init__(self,
                      pos: int,
                      indent: int | float,
+                     depth: int | float,
+                     numchildren: int,
                      spacing: int | float,
                      itemheight: int | float,
                      canvaswidth: int | float,
                      text: str,
                      text_color: str,
                      bg_color: str,
+                     font
                      ):
 
             halfheight = itemheight / 2
@@ -26,10 +29,14 @@ class Shapes:
             }
 
             self.RowText: Template = {
-                "coords": [indent + 10, itemheight * pos + spacing / 2 + halfheight],
-                "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "tags": ("Text")}
+                "coords": [indent + 10 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
+                "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "font": font, "tags": ("Text")}
             }
 
+            self.ChildLine: Template = {
+                "coords": [indent + 10 + depth * 10, itemheight * (pos+1) + spacing, indent + 10 + depth * 10, itemheight * (pos+1) + numchildren * (itemheight)],
+                "options": {"fill": "gray50", "state":"normal", "tags": ("ChildLine")}
+            }
 
     class Highlighter:
         def __init__(self,
@@ -46,7 +53,9 @@ class Shapes:
 
         def calculate(self, pos):
 
-            x1, y1, x2, y2 = pos
+            self.pos = pos
+
+            x1, y1, x2, y2 = self.pos
 
             radius = min(self.radius, math.floor((y2 - y1 - 2) / 2))
             diameter = 2 * radius
@@ -79,6 +88,10 @@ class Shapes:
                 "options": {"fill": self.highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter", "HL_Corner")}
             }
 
+        def resize(self, new_width: int):
+            self.pos[2] = new_width
+            self.calculate(self.pos)
+
     class Selector:
         def __init__(self,
                      pos: list[float],
@@ -94,7 +107,9 @@ class Shapes:
 
         def calculate(self, pos):
 
-            x1, y1, x2, y2 = pos
+            self.pos = pos
+
+            x1, y1, x2, y2 = self.pos
 
             radius = min(self.radius, math.floor((y2 - y1 - 2) / 2))
             diameter = 2 * radius
@@ -126,3 +141,7 @@ class Shapes:
                 "coords": [x2 - diameter, y2 - diameter, x2, y2],
                 "options": {"fill": self.highlight_color, "width": 0, "state": "normal", "tags": ("Selector", "SL_Corner")}
             }
+
+        def resize(self, new_width: int):
+            self.pos[2] = new_width
+            self.calculate(self.pos)

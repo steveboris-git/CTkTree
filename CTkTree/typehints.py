@@ -1,5 +1,5 @@
 
-from typing import Any, TypedDict, TYPE_CHECKING
+from typing import Any, Literal, TypedDict, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from Shapes import Shapes
@@ -10,10 +10,15 @@ class Template(TypedDict):
     options: dict[str, Any]
 
 class Row(TypedDict):
-    id: int
+    row_id: int
+    text_id: int
+    child_line_id: int
     text: str
     pos: int
-    text_id: int
+    depth: int
+    parent: str | int
+    children: list[str | int]
+    numchildren: int
 
 class SpecialRow(TypedDict):
     bg: int
