@@ -14,17 +14,56 @@ class Shapes:
                      canvaswidth: int | float,
                      text: str,
                      text_color: str,
-                     highlight_color: str
+                     bg_color: str,
                      ):
 
             halfheight = itemheight / 2
 
-            self.RowBorder: Template = {
+            self.RowBackground: Template = {
                 "coords": [indent, itemheight * pos + spacing, canvaswidth - indent, itemheight * pos + itemheight],
-                "options": {}
+                "options": {"fill": bg_color, "outline": bg_color, "state": "normal", "tags": ("BG")}
             }
 
             self.RowText: Template = {
                 "coords": [indent + 10, itemheight * pos + spacing / 2 + halfheight],
-                "options": {"text":text, "anchor":"w", "fill":text_color}
+                "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "tags": ("Text")}
+            }
+
+    class Highlighter:
+        def __init__(self,
+                     pos: list[float],
+                     highlight_color: str
+                     ):
+
+            x1, y1, x2, y2 = pos
+
+            radius = min(50, (y2 - y1 - 2) / 2)
+            diameter = 2 * radius
+
+            self.RowHighlight: Template = {
+                "coords": [(x1 + radius, y1), (x2 - radius, y1), (x2, y1 + radius), (x2, y2 - radius), (x2 - radius, y2), (x1 + radius, y2), (x1, y2 - radius), (x1, y1 + radius)],
+                "options": {"fill": highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter")}
+            }
+
+            x2 -= 1
+            y2 -= 1
+
+            self.HighlightCornerNW: Template = {
+                "coords": [x1, y1, x1 + diameter, y1 + diameter],
+                "options": {"fill": highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter", "HL_Corner")}
+            }
+
+            self.HighlightCornerNE: Template = {
+                "coords": [x2 - diameter, y1, x2, y1 + diameter],
+                "options": {"fill": highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter", "HL_Corner")}
+            }
+
+            self.HighlightCornerSW: Template = {
+                "coords": [x1, y2 - diameter, x1 + diameter, y2],
+                "options": {"fill": highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter", "HL_Corner")}
+            }
+
+            self.HighlightCornerSE: Template = {
+                "coords": [x2 - diameter, y2 - diameter, x2, y2],
+                "options": {"fill": highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter", "HL_Corner")}
             }
