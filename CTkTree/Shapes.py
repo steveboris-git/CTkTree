@@ -2,7 +2,7 @@
 from typing import Any, TypedDict
 import math
 
-from typehints import Template
+from .typehints import Template
 
 
 class Shapes:
@@ -29,13 +29,20 @@ class Shapes:
             }
 
             self.RowText: Template = {
-                "coords": [indent + 10 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
+                "coords": [indent + 25 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
                 "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "font": font, "tags": ("Text")}
             }
 
             self.ChildLine: Template = {
                 "coords": [indent + 10 + depth * 10, itemheight * (pos+1) + spacing, indent + 10 + depth * 10, itemheight * (pos+1) + numchildren * (itemheight)],
                 "options": {"fill": "gray50", "state":"normal", "tags": ("ChildLine")}
+            }
+
+            midx = indent + 12 + depth * 10
+            midy = itemheight * pos + spacing / 2 + halfheight
+            self.ArrowBox: Template = {
+                "coords": [midx-5, midy-5, midx+5 ,midy+5],
+                "options": {"state":"normal", "fill":"gray50", "tags":("Text", "Arrow")}
             }
 
     class Highlighter:
