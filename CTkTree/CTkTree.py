@@ -6,6 +6,7 @@ from tqdm import tqdm
 
 from .Shapes import Shapes
 from .typehints import Template, Row, SpecialRow
+from .profiler import Profiler
 
 test = 0
 
@@ -39,6 +40,9 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.bind("<Button-1>", self._check_selected, add="+")
         self._parent_canvas.bind("<Button-3>", self._test, add="+")
         self._rows: dict[int | str, Row] = {}
+        self._reverse_row_id: dict = {}
+        self._root_rows: list = []
+        self._row_children: dict[int | str, list[str | int]] = {}
         self._selected: int | str | None = None
         self._iid = 0
 
@@ -54,10 +58,6 @@ class CTkTree(CTk.CTkScrollableFrame):
         return self._iid
 
     def create_row(self, text: str, parent: Literal["Root"] | str | int, iid: str | int | None = None, do_draw: bool = True):
-        row_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
-        text_id = self._parent_canvas.create_text(0, 0, state="hidden")
-        child_line_id = self._parent_canvas.create_line(0, 0, 0, 0, state="hidden")
-        arrow_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
 
         global test
         test += 1
@@ -71,12 +71,18 @@ class CTkTree(CTk.CTkScrollableFrame):
         if iid in self._rows:
             raise KeyError(f"{iid} exists already")
 
-        self._rows[iid] = Row(row_id=row_id, text=text, child_line_id=child_line_id, text_id=text_id, arrow_id=arrow_id, pos=0, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
+        self._rows[iid] = Row(row_id=None, text=text, child_line_id=None, text_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
+
+        
         if parent != "Root":
             self._rows[parent]["children"].append(iid)
+        else:
+            self._root_rows.append(iid)
+
         if do_draw:
             self._generate_tree()
 
+    @Profiler
     def _generate_tree(self):
         pos = 0
         globalpos = 0
@@ -96,15 +102,14 @@ class CTkTree(CTk.CTkScrollableFrame):
                 globalpos += 1
 
             for subchild in row["children"]:
+                if not showchildren and self._rows[subchild]["pos"] < 0:
+                    continue
                 _draw_children(subchild, depth + 1, showchildren and visible)
             row["numchildren"] = globalpos - start - 1
-            # print(row["text"], row["numchildren"])
             self._draw_row(child)
 
-        for child in tqdm(self._rows):
-            row = self._rows[child]
-            if row["parent"] == "Root":
-                _draw_children(child, 0, True)
+        for child in self._root_rows:
+            _draw_children(child, 0, True)
 
         self._parent_canvas.configure(scrollregion=self._parent_canvas.bbox("all"))
 
@@ -122,6 +127,20 @@ class CTkTree(CTk.CTkScrollableFrame):
         arrow_id = row["arrow_id"]
         showchildren = row["showchildren"]
         visible = row["visible"]
+
+        if not row_id:
+            row_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
+            row["row_id"] = row_id
+            self._reverse_row_id[row_id] = iid
+        if not text_id:
+            text_id = self._parent_canvas.create_text(0, 0, state="hidden")
+            row["text_id"] = text_id
+        if not child_line_id:
+            child_line_id = self._parent_canvas.create_line(0, 0, 0, 0, state="hidden")
+            row["child_line_id"] = child_line_id
+        if not arrow_id:
+            arrow_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
+            row["arrow_id"] = arrow_id
 
         if visible:
             Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, width, text, self._text_color, self._bg_color, font=self._font)
@@ -148,8 +167,8 @@ class CTkTree(CTk.CTkScrollableFrame):
         x, y = self._parent_canvas.canvasx(event.x), self._parent_canvas.canvasy(event.y)
         overlapping = self._parent_canvas.find_overlapping(x, y, x, y)
 
-        filter = self._parent_canvas.find_withtag(tag)
-        row_id = [o for o in overlapping if o in filter]
+        # filter = self._parent_canvas.find_withtag(tag)
+        row_id = [o for o in overlapping if tag in self._parent_canvas.itemcget(o, "tag")]
 
         if row_id:
             return row_id[0]
@@ -237,10 +256,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._command(iid)
 
     def get_row_from_id(self, row_id):
-        for k, v in self._rows.items():
-            if row_id == v["row_id"]:
-                iid = k
-                return iid
+        return self._reverse_row_id[row_id]
 
     def _reconfigure_item(self, id: int, Shape: Template):
         self._parent_canvas.coords(id, Shape["coords"])
@@ -256,6 +272,8 @@ class CTkTree(CTk.CTkScrollableFrame):
 
     def _resize(self, event: Event):
         for row in self._rows.values():
+            if not row["row_id"]:
+                continue
             pos = self._parent_canvas.coords(row["row_id"])
             if len(pos) == 4:
                 pos[2] = event.width - self._indent

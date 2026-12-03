@@ -10,10 +10,10 @@ class Template(TypedDict):
     options: dict[str, Any]
 
 class Row(TypedDict):
-    row_id: int
-    text_id: int
-    child_line_id: int
-    arrow_id: int
+    row_id: int | None
+    text_id: int | None
+    child_line_id: int | None
+    arrow_id: int | None
     text: str
     pos: int
     depth: int
