@@ -14,7 +14,7 @@ class Shapes:
                      numchildren: int,
                      spacing: int | float,
                      itemheight: int | float,
-                     canvaswidth: int | float,
+                     rowwidth: int | float,
                      text: str,
                      text_color: str,
                      bg_color: str,
@@ -24,25 +24,25 @@ class Shapes:
             halfheight = itemheight / 2
 
             self.RowBackground: Template = {
-                "coords": [indent, itemheight * pos + spacing, canvaswidth - indent, itemheight * pos + itemheight],
+                "coords": [indent, itemheight * pos + spacing, rowwidth, itemheight * pos + itemheight],
                 "options": {"fill": bg_color, "outline": bg_color, "state": "normal", "tags": ("BG")}
             }
 
             self.RowText: Template = {
-                "coords": [indent + 25 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
+                "coords": [indent + 28 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
                 "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "font": font, "tags": ("Text")}
             }
 
             self.ChildLine: Template = {
-                "coords": [indent + 10 + depth * 10, itemheight * (pos+1) + spacing, indent + 10 + depth * 10, itemheight * (pos+1) + numchildren * (itemheight)],
-                "options": {"fill": "gray50", "state":"normal", "tags": ("ChildLine")}
+                "coords": [indent + 10 + depth * 10, itemheight * (pos + 1) + spacing, indent + 10 + depth * 10, itemheight * (pos + 1) + numchildren * (itemheight)],
+                "options": {"fill": "gray50", "state": "normal", "tags": ("ChildLine")}
             }
 
-            midx = indent + 12 + depth * 10
-            midy = itemheight * pos + spacing / 2 + halfheight
+            midx = indent + 15 + depth * 10
+            midy = itemheight * pos + spacing / 2 + halfheight - 1
             self.ArrowBox: Template = {
-                "coords": [midx-5, midy-5, midx+5 ,midy+5],
-                "options": {"state":"normal", "fill":"gray50", "tags":("Text", "Arrow")}
+                "coords": [midx - 7, midy - 7, midx + 7, midy + 7],
+                "options": {"state": "normal", "fill": "gray50", "tags": ("Text", "Arrow")}
             }
 
     class Highlighter:

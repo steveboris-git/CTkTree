@@ -3,12 +3,11 @@ from typing import Literal
 import customtkinter as CTk
 from tkinter import Event
 from tqdm import tqdm
+from collections import defaultdict
 
 from .Shapes import Shapes
-from .typehints import Template, Row, SpecialRow
+from .typehints import Template, Row, SpecialRow, IID, RowId
 from .profiler import Profiler
-
-test = 0
 
 
 class CTkTree(CTk.CTkScrollableFrame):
@@ -19,15 +18,16 @@ class CTkTree(CTk.CTkScrollableFrame):
                  itemheight: int = 30,
                  command=None,
 
-                 rootname: str = "Root"
+                 rootalias: str = "Root"
                  ):
         super().__init__(master)
 
         self._indent = self._apply_widget_scaling(indent)
         self._spacing = self._apply_widget_scaling(spacing)
         self._itemheight = self._apply_widget_scaling(itemheight)
+        self._rowwidth = self._apply_widget_scaling(self._parent_frame.winfo_height())
         self._command = command
-        self._rootname = rootname
+        self._rootname = rootalias
         self._font = CTk.CTkFont(size=15)
         self._text_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkLabel"]["text_color"])
         self._highlight_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkFrame"]["top_fg_color"])
@@ -38,18 +38,15 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.bind("<Configure>", self._resize, add="+")
         self._parent_canvas.bind("<Motion>", self._check_highlight, add="+")
         self._parent_canvas.bind("<Button-1>", self._check_selected, add="+")
-        self._parent_canvas.bind("<Button-3>", self._test, add="+")
-        self._rows: dict[int | str, Row] = {}
-        self._reverse_row_id: dict = {}
-        self._root_rows: list = []
-        self._row_children: dict[int | str, list[str | int]] = {}
-        self._selected: int | str | None = None
+        self._parent_canvas.bind("<Control-Button-1>", self._check_add_select)
+        self._rows: dict[IID, Row] = {}
+        self._iid_from_row_id: dict[RowId, IID] = {}
+        self._root_rows: list[IID] = []
+        self._parent_row: dict[IID, IID] = {}
+        self._selected: list[IID] | None = None
         self._iid = 0
 
-        self._init_highlighter()
-
-    def _test(self, e):
-        print(self._parent_canvas.canvasx(e.x), self._parent_canvas.canvasy(e.y))
+        self._init_highlighters()
 
     def _gen_iid(self):
         while self._iid in self._rows:
@@ -58,9 +55,6 @@ class CTkTree(CTk.CTkScrollableFrame):
         return self._iid
 
     def create_row(self, text: str, parent: Literal["Root"] | str | int, iid: str | int | None = None, do_draw: bool = True):
-
-        global test
-        test += 1
 
         if parent == self._rootname:
             parent = "Root"
@@ -71,9 +65,11 @@ class CTkTree(CTk.CTkScrollableFrame):
         if iid in self._rows:
             raise KeyError(f"{iid} exists already")
 
-        self._rows[iid] = Row(row_id=None, text=text, child_line_id=None, text_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
+        newrow = Row(row_id=None, text=text, child_line_id=None, text_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
 
-        
+        self._rows[iid] = newrow
+        self._parent_row[iid] = parent
+
         if parent != "Root":
             self._rows[parent]["children"].append(iid)
         else:
@@ -82,7 +78,6 @@ class CTkTree(CTk.CTkScrollableFrame):
         if do_draw:
             self._generate_tree()
 
-    @Profiler
     def _generate_tree(self):
         pos = 0
         globalpos = 0
@@ -114,7 +109,6 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.configure(scrollregion=self._parent_canvas.bbox("all"))
 
     def _draw_row(self, iid: int | str):
-        width = self._apply_widget_scaling(self._desired_width)
         row = self._rows[iid]
 
         row_id = row["row_id"]
@@ -131,7 +125,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         if not row_id:
             row_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
             row["row_id"] = row_id
-            self._reverse_row_id[row_id] = iid
+            self._iid_from_row_id[row_id] = iid
         if not text_id:
             text_id = self._parent_canvas.create_text(0, 0, state="hidden")
             row["text_id"] = text_id
@@ -143,7 +137,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             row["arrow_id"] = arrow_id
 
         if visible:
-            Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, width, text, self._text_color, self._bg_color, font=self._font)
+            Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._bg_color, font=self._font)
             self._reconfigure_item(row_id, Shape.RowBackground)
             self._reconfigure_item(text_id, Shape.RowText)
             if len(row["children"]) > 0:
@@ -195,28 +189,50 @@ class CTkTree(CTk.CTkScrollableFrame):
                 self._generate_tree()
             return
 
-        self._select(row_id)
+        self.select(row_id=row_id)
 
-    def _init_highlighter(self):
-        self._row_highlighter: SpecialRow = {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden"),
-                                             "NW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                             "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                             "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                             "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                             "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._corner_radius)
-                                             }
+    @Profiler
+    def _check_add_select(self, event):
+        row_id = self._get_hovered(event)
+        if not row_id:
+            return
+        self.select(row_id=row_id, add=True)
 
-        self._row_selector: SpecialRow = {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden", tags="Selector"),
-                                          "NW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                          "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                          "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                          "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                                          "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._corner_radius)
-                                          }
+    def _new_highlighter(self, highlighter: bool) -> SpecialRow:
+        if highlighter:
+            return {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden"),
+                    "NW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._corner_radius)
+                    }
+        else:
+            return {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden", tags="Selector"),
+                    "NW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
+                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._corner_radius)
+                    }
+
+    def _init_highlighters(self):
+        self._row_highlighter: SpecialRow = self._new_highlighter(True)
+
+        self._row_selector: SpecialRow = self._new_highlighter(False)
+
+        self._multi_row_selectors: list[SpecialRow] = []
 
         self._child_line_placeholder = self._parent_canvas.create_rectangle(0, 0, 0, 0, fill="", outline="", tags=("ChildLine"))
 
-    def _highlight(self, row_id: int):
+    def _delete_highlighter(self, highlighter: SpecialRow):
+        self._parent_canvas.delete(highlighter["bg"])
+        self._parent_canvas.delete(highlighter["NW"])
+        self._parent_canvas.delete(highlighter["NE"])
+        self._parent_canvas.delete(highlighter["SW"])
+        self._parent_canvas.delete(highlighter["SE"])
+
+    def _highlight(self, row_id: RowId):
         pos = self._parent_canvas.coords(row_id)
         highlighter = self._row_highlighter
         highlighter["Shape"].calculate(pos)
@@ -227,9 +243,16 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.tag_lower("Selector", "ChildLine")
         self._parent_canvas.tag_lower("Highlighter", "Selector")
 
-    def _select(self, row_id: int):
+    def _select(self, row_id: RowId, add=False):
         pos = self._parent_canvas.coords(row_id)
-        selector = self._row_selector
+
+        if add:
+            selector = self._new_highlighter(False)
+            self._multi_row_selectors.append(selector)
+        else:
+            selector = self._row_selector
+            for sel in self._multi_row_selectors:
+                self._delete_highlighter(sel)
         selector["Shape"].calculate(pos)
 
         self._reconfigure_special_row(selector)
@@ -238,25 +261,47 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.tag_lower("Selector", "ChildLine")
         self._parent_canvas.tag_lower("Highlighter", "Selector")
 
-    def select(self, iid: int | str | None, row_id: int | None, call_function=True):
-        if not (iid or row_id):
+    def select(self, iid: IID | None = None, row_id: RowId | None = None, call_function=True, add=False):
+
+        if iid:
+            if iid not in self._rows:
+                raise KeyError(f"iid: {iid} is not in rows")
+
+            self.unfold(iid)
+            row_id = self._rows[iid]["row_id"]
+
+        elif row_id:
+            iid = self.get_row_from_id(row_id)
+            self.unfold(iid)
+
+        else:
             return self._selected
 
+        if add:
+            self._selected.append(iid)
+        else:
+            self._selected = [iid]
         if row_id:
-            iid = self.get_row_from_id(row_id)
-
-            if not iid:
-                raise KeyError(f"row_id: {row_id} is not in rows")
-
-        if iid not in self._rows:
-            raise KeyError(f"iid: {iid} is not in rows")
-
-        self._selected = iid
+            self._select(row_id, add=add)
         if self._command and call_function:
             self._command(iid)
 
-    def get_row_from_id(self, row_id):
-        return self._reverse_row_id[row_id]
+    def get_row_from_id(self, row_id: RowId) -> IID:
+        return self._iid_from_row_id[row_id]
+
+    def unfold(self, iid: IID):
+        parent = self._parent_row[iid]
+        need_draw = False
+
+        while parent != "Root":
+            print(parent)
+            showchildren = self._rows[parent]["showchildren"]
+            if not showchildren:
+                self._rows[parent]["showchildren"] = True
+                need_draw = True
+            parent = self._parent_row[parent]
+        if need_draw:
+            self._generate_tree()
 
     def _reconfigure_item(self, id: int, Shape: Template):
         self._parent_canvas.coords(id, Shape["coords"])
@@ -271,12 +316,13 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._reconfigure_item(id["SE"], Shape.HighlightCornerSE)
 
     def _resize(self, event: Event):
+        self._rowwidth = event.width - self._indent
         for row in self._rows.values():
             if not row["row_id"]:
                 continue
             pos = self._parent_canvas.coords(row["row_id"])
             if len(pos) == 4:
-                pos[2] = event.width - self._indent
+                pos[2] = self._rowwidth
                 self._parent_canvas.coords(row["row_id"], pos)
 
         self._row_highlighter["Shape"].resize(event.width)

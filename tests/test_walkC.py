@@ -1,15 +1,18 @@
+import random
+
 from CTkTree import CTkTree
 import customtkinter as CTk
 from pathlib import Path
 from tqdm import tqdm
 
+
 def test_C():
     App = CTk.CTk()
     App.geometry("1000x1000")
-    Tree = CTkTree(App, rootname="C:/Users")
+    Tree = CTkTree(App, rootalias="C:/Users")
     Root = Path("C:/Users")
     Tree.grid(row=0, column=0, sticky="news")
-    App.grid_columnconfigure(0,weight=1)
+    App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
     cur = 0
 
@@ -19,11 +22,11 @@ def test_C():
             for path, dirs, files in tqdm(root.walk()):
                 nonlocal cur
                 for f in files:
-                    file = f"{(path/f).as_posix()},,,{(path).as_posix()}"
+                    file = f"{(path / f).as_posix()},,,{(path).as_posix()}"
                     outfiles.append(file)
-                    cur +=1
+                    cur += 1
                 for d in dirs:
-                    file = f"{(path/d).as_posix()},,,{path.as_posix()}"
+                    file = f"{(path / d).as_posix()},,,{path.as_posix()}"
                     outfiles.append(file)
         except KeyboardInterrupt:
             print("Skipped")
@@ -36,12 +39,19 @@ def test_C():
             f.write("\n".join(files))
 
     with open(walkfile, "r", encoding="utf-8") as f:
+        number = 0
         for x in f.read().splitlines():
             try:
                 file, parent = x.split(",,,")
-            except:
+                Tree.create_row(file, parent, file, do_draw=False)
+                number += 1
+            except BaseException:
                 continue
-            Tree.create_row(file, parent, file, do_draw=False)
-        
+
+        f.seek(0)
+        selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
+
     Tree._generate_tree()
+    App.update()
+    Tree.select(selection)
     App.mainloop()

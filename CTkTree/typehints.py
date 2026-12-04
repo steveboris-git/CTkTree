@@ -9,6 +9,7 @@ class Template(TypedDict):
     coords: list
     options: dict[str, Any]
 
+
 class Row(TypedDict):
     row_id: int | None
     text_id: int | None
@@ -31,3 +32,7 @@ class SpecialRow(TypedDict):
     SW: int
     SE: int
     Shape: "Shapes.Highlighter|Shapes.Selector"
+
+
+type IID = str | int
+type RowId = str | int
