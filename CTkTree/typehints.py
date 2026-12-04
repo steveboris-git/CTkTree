@@ -5,6 +5,10 @@ if TYPE_CHECKING:
     from .Shapes import Shapes
 
 
+type IID = str | int
+type RowId = str | int
+
+
 class Template(TypedDict):
     coords: list
     options: dict[str, Any]
@@ -32,7 +36,5 @@ class SpecialRow(TypedDict):
     SW: int
     SE: int
     Shape: "Shapes.Highlighter|Shapes.Selector"
+    hovering: RowId
 
-
-type IID = str | int
-type RowId = str | int

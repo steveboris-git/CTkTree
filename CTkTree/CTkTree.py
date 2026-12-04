@@ -1,9 +1,7 @@
-from typing import Literal
-
 import customtkinter as CTk
 from tkinter import Event
-from tqdm import tqdm
-from collections import defaultdict
+from typing import Literal
+from collections.abc import Callable
 
 from .Shapes import Shapes
 from .typehints import Template, Row, SpecialRow, IID, RowId
@@ -16,7 +14,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                  indent: int = 2,
                  spacing: int = 5,
                  itemheight: int = 30,
-                 command=None,
+                 command: Callable | None = None,
 
                  rootalias: str = "Root"
                  ):
@@ -38,12 +36,14 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.bind("<Configure>", self._resize, add="+")
         self._parent_canvas.bind("<Motion>", self._check_highlight, add="+")
         self._parent_canvas.bind("<Button-1>", self._check_selected, add="+")
-        self._parent_canvas.bind("<Control-Button-1>", self._check_add_select)
+        self._parent_canvas.bind("<Control-Button-1>", self._check_add_select, add="+")
+        self._parent_canvas.bind("<Shift-Button-1>", self._check_multi_select, add="+")
         self._rows: dict[IID, Row] = {}
         self._iid_from_row_id: dict[RowId, IID] = {}
+        self._iid_from_pos: dict[int, IID] = {}
         self._root_rows: list[IID] = []
         self._parent_row: dict[IID, IID] = {}
-        self._selected: list[IID] | None = None
+        self._selected: list[IID] = []
         self._iid = 0
 
         self._init_highlighters()
@@ -82,12 +82,15 @@ class CTkTree(CTk.CTkScrollableFrame):
         pos = 0
         globalpos = 0
 
-        def _draw_children(child, depth, visible):
+        self._iid_from_pos = {}
+
+        def _draw_children(child: IID, depth, visible):
             nonlocal pos
             nonlocal globalpos
             row = self._rows[child]
             start = globalpos
             row["pos"] = pos
+            self._iid_from_pos[pos] = child
             row["depth"] = depth
             showchildren = row["showchildren"]
             row["visible"] = visible
@@ -157,7 +160,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._parent_canvas.itemconfigure(child_line_id, state="hidden")
             self._parent_canvas.itemconfigure(arrow_id, state="hidden")
 
-    def _get_hovered(self, event: Event, tag="BG"):
+    def _get_hovered(self, event: Event, tag="BG") -> RowId | None:
         x, y = self._parent_canvas.canvasx(event.x), self._parent_canvas.canvasy(event.y)
         overlapping = self._parent_canvas.find_overlapping(x, y, x, y)
 
@@ -198,6 +201,23 @@ class CTkTree(CTk.CTkScrollableFrame):
             return
         self.select(row_id=row_id, add=True)
 
+    def _check_multi_select(self, event):
+        if not self._selected:
+            return
+        start = self._selected[-1]
+        row_id = self._get_hovered(event)
+        if not row_id:
+            return
+        end = self._iid_from_row_id[row_id]
+        startpos = self._rows[start]["pos"]
+        endpos = self._rows[end]["pos"]
+
+        for pos in range(endpos, startpos, -1 if endpos > startpos else 1):
+            self.select(self._iid_from_pos[pos], call_function=False, add=True)
+
+        if self._command:
+            self._command(self._selected)
+
     def _new_highlighter(self, highlighter: bool) -> SpecialRow:
         if highlighter:
             return {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden"),
@@ -205,7 +225,8 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._corner_radius)
+                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._corner_radius),
+                    "hovering": 0
                     }
         else:
             return {"bg": self._parent_canvas.create_polygon(0, 0, 0, 0, state="hidden", tags="Selector"),
@@ -213,7 +234,8 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._corner_radius)
+                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._corner_radius),
+                    "hovering": 0
                     }
 
     def _init_highlighters(self):
@@ -238,6 +260,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         highlighter["Shape"].calculate(pos)
 
         self._reconfigure_special_row(highlighter)
+        highlighter["hovering"] = row_id
         self._parent_canvas.tag_raise("Text")
         self._parent_canvas.tag_lower("ChildLine", "Text")
         self._parent_canvas.tag_lower("Selector", "ChildLine")
@@ -256,10 +279,27 @@ class CTkTree(CTk.CTkScrollableFrame):
         selector["Shape"].calculate(pos)
 
         self._reconfigure_special_row(selector)
+        selector["hovering"] = row_id
         self._parent_canvas.tag_raise("Text")
         self._parent_canvas.tag_lower("ChildLine", "Text")
         self._parent_canvas.tag_lower("Selector", "ChildLine")
         self._parent_canvas.tag_lower("Highlighter", "Selector")
+
+    def _unselect(self, row_id: RowId):
+        selector = None
+        if self._row_selector["hovering"] == row_id:
+            selector = self._row_selector
+            if len(self._multi_row_selectors) > 0:
+                self._row_selector = self._multi_row_selectors[0]
+            else:
+                self._row_selector = self._new_highlighter(False)
+        else:
+            for sel in self._multi_row_selectors:
+                if sel["hovering"] == row_id:
+                    selector = sel
+
+        if selector:
+            self._delete_highlighter(selector)
 
     def select(self, iid: IID | None = None, row_id: RowId | None = None, call_function=True, add=False):
 
@@ -278,7 +318,13 @@ class CTkTree(CTk.CTkScrollableFrame):
             return self._selected
 
         if add:
-            self._selected.append(iid)
+            if iid in self._selected:
+                self._selected.remove(iid)
+                if row_id:
+                    self._unselect(row_id)
+                return
+            else:
+                self._selected.append(iid)
         else:
             self._selected = [iid]
         if row_id:
