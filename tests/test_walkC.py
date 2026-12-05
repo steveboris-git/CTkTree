@@ -1,6 +1,6 @@
 import random
 
-from CTkTree import CTkTree
+from CTkTree import CTkTree, profiler
 import customtkinter as CTk
 from pathlib import Path
 from tqdm import tqdm
@@ -15,6 +15,7 @@ def test_C():
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
     cur = 0
+    selection = 0
 
     def walk(root: Path):
         outfiles = []
@@ -38,20 +39,25 @@ def test_C():
         with open(walkfile, "w") as f:
             f.write("\n".join(files))
 
-    with open(walkfile, "r", encoding="utf-8") as f:
-        number = 0
-        for x in f.read().splitlines():
-            try:
-                file, parent = x.split(",,,")
-                Tree.create_row(file, parent, file, do_draw=False)
-                number += 1
-            except BaseException:
-                continue
+    @profiler.Profiler
+    def gen():
+        with open(walkfile, "r", encoding="utf-8") as f:
+            number = 0
+            for x in f.read().splitlines():
+                try:
+                    file, parent = x.split(",,,")
+                    Tree.create_row(parent, file, file, do_draw=False)
+                    number += 1
+                except BaseException as e:
+                    breakpoint()
+                    print(e)
 
-        f.seek(0)
-        selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
+            f.seek(0)
+            nonlocal selection
+            selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
 
-    Tree._generate_tree()
+        Tree._generate_tree()
+    gen()
     App.update()
     Tree.select(selection)
     App.mainloop()

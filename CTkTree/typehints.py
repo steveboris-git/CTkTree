@@ -17,9 +17,11 @@ class Template(TypedDict):
 class Row(TypedDict):
     row_id: int | None
     text_id: int | None
+    icon_id: int | None
     child_line_id: int | None
     arrow_id: int | None
     text: str
+    icon: str | None
     pos: int
     depth: int
     parent: str | int

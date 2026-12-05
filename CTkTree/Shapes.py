@@ -2,6 +2,8 @@
 from typing import Any, TypedDict
 import math
 
+from .icons import translate_icon
+
 from .typehints import Template
 
 
@@ -18,7 +20,8 @@ class Shapes:
                      text: str,
                      text_color: str,
                      bg_color: str,
-                     font
+                     font,
+                     icon: str | None
                      ):
 
             halfheight = itemheight / 2
@@ -29,7 +32,7 @@ class Shapes:
             }
 
             self.RowText: Template = {
-                "coords": [indent + 28 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
+                "coords": [indent + 30 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
                 "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "font": font, "tags": ("Text")}
             }
 
@@ -44,6 +47,12 @@ class Shapes:
                 "coords": [midx - 7, midy - 7, midx + 7, midy + 7],
                 "options": {"state": "normal", "fill": "gray50", "tags": ("Text", "Arrow")}
             }
+
+            if icon:
+                self.Icon: Template = {
+                    "coords": [midx, midy],
+                    "options": {**translate_icon(icon), "state": "normal", "tags": ("Text")}
+                }
 
     class Highlighter:
         def __init__(self,

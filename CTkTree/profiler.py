@@ -15,6 +15,7 @@ def Profiler(function):
         sortby = SortKey.CUMULATIVE
         ps = pstats.Stats(pr, stream=s).sort_stats(sortby)
         ps.print_stats()
+        ps.dump_stats("profile.prof")
         print(s.getvalue())
         print(time.time()-start)
         return returnval

@@ -6,6 +6,7 @@ from collections.abc import Callable
 from .Shapes import Shapes
 from .typehints import Template, Row, SpecialRow, IID, RowId
 from .profiler import Profiler
+from .icons import *
 
 
 class CTkTree(CTk.CTkScrollableFrame):
@@ -54,7 +55,7 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         return self._iid
 
-    def create_row(self, text: str, parent: Literal["Root"] | str | int, iid: str | int | None = None, do_draw: bool = True):
+    def create_row(self, parent: Literal["Root"] | str | int, iid: str | int | None = None, text: str | None = None, icon: str | None = None, do_draw: bool = True):
 
         if parent == self._rootname:
             parent = "Root"
@@ -65,7 +66,10 @@ class CTkTree(CTk.CTkScrollableFrame):
         if iid in self._rows:
             raise KeyError(f"{iid} exists already")
 
-        newrow = Row(row_id=None, text=text, child_line_id=None, text_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
+        if text == None:
+            text = ""
+
+        newrow = Row(row_id=None, text=text, icon=icon, child_line_id=None, text_id=None, icon_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
 
         self._rows[iid] = newrow
         self._parent_row[iid] = parent
@@ -116,10 +120,12 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         row_id = row["row_id"]
         text = row["text"]
+        icon = row["icon"]
         pos = row["pos"]
         depth = row["depth"]
         numchildren = row["numchildren"]
         text_id = row["text_id"]
+        icon_id = row["icon_id"]
         child_line_id = row["child_line_id"]
         arrow_id = row["arrow_id"]
         showchildren = row["showchildren"]
@@ -132,6 +138,9 @@ class CTkTree(CTk.CTkScrollableFrame):
         if not text_id:
             text_id = self._parent_canvas.create_text(0, 0, state="hidden")
             row["text_id"] = text_id
+        if not icon_id:
+            icon_id = self._parent_canvas.create_text(0,0, state="hidden")
+            row["icon_id"] = icon_id
         if not child_line_id:
             child_line_id = self._parent_canvas.create_line(0, 0, 0, 0, state="hidden")
             row["child_line_id"] = child_line_id
@@ -140,9 +149,11 @@ class CTkTree(CTk.CTkScrollableFrame):
             row["arrow_id"] = arrow_id
 
         if visible:
-            Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._bg_color, font=self._font)
+            Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._bg_color, font=self._font, icon=icon)
             self._reconfigure_item(row_id, Shape.RowBackground)
             self._reconfigure_item(text_id, Shape.RowText)
+            if icon:
+                self._reconfigure_item(icon_id, Shape.Icon)
             if len(row["children"]) > 0:
                 self._reconfigure_item(child_line_id, Shape.ChildLine)
                 p = self._parent_canvas.coords(child_line_id)
@@ -159,6 +170,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._parent_canvas.itemconfigure(text_id, state="hidden")
             self._parent_canvas.itemconfigure(child_line_id, state="hidden")
             self._parent_canvas.itemconfigure(arrow_id, state="hidden")
+            self._parent_canvas.itemconfigure(icon_id, state="hidden")
 
     def _get_hovered(self, event: Event, tag="BG") -> RowId | None:
         x, y = self._parent_canvas.canvasx(event.x), self._parent_canvas.canvasy(event.y)

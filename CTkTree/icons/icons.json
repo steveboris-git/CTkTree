@@ -1,0 +1,4658 @@
+{
+    "Android": {
+        "font": "DevOpIcons",
+        "char": "\uE60E"
+    },
+    "Angular": {
+        "font": "MFixx",
+        "char": "\uE908"
+    },
+    "App Store": {
+        "font": "DevOpIcons",
+        "char": "\uE613"
+    },
+    "Appcelerator": {
+        "font": "DevOpIcons",
+        "char": "\uE6AB"
+    },
+    "Apple": {
+        "font": "file-icons",
+        "char": "\uE925"
+    },
+    "Aptana": {
+        "font": "DevOpIcons",
+        "char": "\uE699"
+    },
+    "Asterisk": {
+        "font": "DevOpIcons",
+        "char": "\uE6AC"
+    },
+    "Atlassian": {
+        "font": "DevOpIcons",
+        "char": "\uE65B"
+    },
+    "Atom": {
+        "font": "DevOpIcons",
+        "char": "\uE664"
+    },
+    "AWS": {
+        "font": "MFixx",
+        "char": "\uF103"
+    },
+    "Backbone": {
+        "font": "DevOpIcons",
+        "char": "\uE652"
+    },
+    "Bing": {
+        "font": "DevOpIcons",
+        "char": "\uE600"
+    },
+    "Bintray": {
+        "font": "DevOpIcons",
+        "char": "\uE694"
+    },
+    "Bitbucket": {
+        "font": "DevOpIcons",
+        "char": "\uE603"
+    },
+    "BlackBerry": {
+        "font": "MFixx",
+        "char": "\uF104"
+    },
+    "Bootstrap": {
+        "font": "DevOpIcons",
+        "char": "\uE647"
+    },
+    "Bower": {
+        "font": "DevOpIcons",
+        "char": "\uE64D"
+    },
+    "Brackets": {
+        "font": "DevOpIcons",
+        "char": "\uE69D"
+    },
+    "BugSense": {
+        "font": "DevOpIcons",
+        "char": "\uE68D"
+    },
+    "Celluloid": {
+        "font": "DevOpIcons",
+        "char": "\uE66B"
+    },
+    "Chrome": {
+        "font": "DevOpIcons",
+        "char": "\uE643"
+    },
+    "Cisco": {
+        "font": "DevOpIcons",
+        "char": "\uE665"
+    },
+    "Clojure": {
+        "font": "MFixx",
+        "char": "\uF109"
+    },
+    "Clojure, Alt": {
+        "font": "DevOpIcons",
+        "char": "\uE66A"
+    },
+    "Cloud9": {
+        "font": "DevOpIcons",
+        "char": "\uE69F"
+    },
+    "Coda": {
+        "font": "DevOpIcons",
+        "char": "\uE693"
+    },
+    "Code": {
+        "font": "DevOpIcons",
+        "char": "\uE696"
+    },
+    "Code, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE6A3"
+    },
+    "CodeIgniter": {
+        "font": "DevOpIcons",
+        "char": "\uE680"
+    },
+    "CodePen": {
+        "font": "DevOpIcons",
+        "char": "\uE616"
+    },
+    "Codrops": {
+        "font": "DevOpIcons",
+        "char": "\uE62F"
+    },
+    "CoffeeScript": {
+        "font": "DevOpIcons",
+        "char": "\uE651"
+    },
+    "Compass": {
+        "font": "DevOpIcons",
+        "char": "\uE661"
+    },
+    "Composer": {
+        "font": "file-icons",
+        "char": "\uE683"
+    },
+    "Creative Commons": {
+        "font": "DevOpIcons",
+        "char": "\uE689"
+    },
+    "Creative Commons, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE68A"
+    },
+    "CSS Tricks": {
+        "font": "DevOpIcons",
+        "char": "\uE601"
+    },
+    "CSS3": {
+        "font": "DevOpIcons",
+        "char": "\uE649"
+    },
+    "CSS3, Full": {
+        "font": "DevOpIcons",
+        "char": "\uE64A"
+    },
+    "CSSDeck": {
+        "font": "DevOpIcons",
+        "char": "\uE62A"
+    },
+    "D": {
+        "font": "DevOpIcons",
+        "char": "\uE6AF"
+    },
+    "Dart": {
+        "font": "DevOpIcons",
+        "char": "\uE698"
+    },
+    "Database": {
+        "font": "MFixx",
+        "char": "\uF10E"
+    },
+    "Debian": {
+        "font": "MFixx",
+        "char": "\uF111"
+    },
+    "DigitalOcean": {
+        "font": "DevOpIcons",
+        "char": "\uE6AE"
+    },
+    "Django": {
+        "font": "DevOpIcons",
+        "char": "\uE61D"
+    },
+    "Docker": {
+        "font": "DevOpIcons",
+        "char": "\uE6B0"
+    },
+    "Doctrine": {
+        "font": "DevOpIcons",
+        "char": "\uE674"
+    },
+    "Dojo": {
+        "font": "DevOpIcons",
+        "char": "\uE61C"
+    },
+    "DotNet / .NET": {
+        "font": "DevOpIcons",
+        "char": "\uE67F"
+    },
+    "Dreamweaver": {
+        "font": "DevOpIcons",
+        "char": "\uE69C"
+    },
+    "Dropbox": {
+        "font": "DevOpIcons",
+        "char": "\uE607"
+    },
+    "Drupal": {
+        "font": "DevOpIcons",
+        "char": "\uE642"
+    },
+    "Eclipse": {
+        "font": "DevOpIcons",
+        "char": "\uE69E"
+    },
+    "Ember": {
+        "font": "file-icons",
+        "char": "\uE61B"
+    },
+    "Envato": {
+        "font": "DevOpIcons",
+        "char": "\uE65D"
+    },
+    "Erlang": {
+        "font": "MFixx",
+        "char": "\uF114"
+    },
+    "Ext JS": {
+        "font": "DevOpIcons",
+        "char": "\uE68E"
+    },
+    "Firebase": {
+        "font": "file-icons",
+        "char": "\uEA7F"
+    },
+    "Firefox": {
+        "font": "DevOpIcons",
+        "char": "\uE645"
+    },
+    "FSharp": {
+        "font": "DevOpIcons",
+        "char": "\uE6A7"
+    },
+    "Ghost": {
+        "font": "MFixx",
+        "char": "\uF118"
+    },
+    "Ghost, Small": {
+        "font": "DevOpIcons",
+        "char": "\uE614"
+    },
+    "Git": {
+        "font": "DevOpIcons",
+        "char": "\uE602"
+    },
+    "Git, Branch": {
+        "font": "DevOpIcons",
+        "char": "\uE625"
+    },
+    "Git, Commit": {
+        "font": "DevOpIcons",
+        "char": "\uE629"
+    },
+    "Git, Compare": {
+        "font": "DevOpIcons",
+        "char": "\uE628"
+    },
+    "Git, Merge": {
+        "font": "DevOpIcons",
+        "char": "\uE627"
+    },
+    "Git, Pull Request": {
+        "font": "DevOpIcons",
+        "char": "\uE626"
+    },
+    "GitHub": {
+        "font": "DevOpIcons",
+        "char": "\uE60A"
+    },
+    "GitHub, Alt": {
+        "font": "DevOpIcons",
+        "char": "\uE608"
+    },
+    "GitHub, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE609"
+    },
+    "GitHub, Full": {
+        "font": "DevOpIcons",
+        "char": "\uE617"
+    },
+    "GNU": {
+        "font": "file-icons",
+        "char": "\uE679"
+    },
+    "Go": {
+        "font": "file-icons",
+        "char": "\uEAAE"
+    },
+    "Google Analytics": {
+        "font": "DevOpIcons",
+        "char": "\uE660"
+    },
+    "Google Cloud Platform": {
+        "font": "DevOpIcons",
+        "char": "\uE6B2"
+    },
+    "Google Drive": {
+        "font": "DevOpIcons",
+        "char": "\uE631"
+    },
+    "Grails": {
+        "font": "MFixx",
+        "char": "\uF11E"
+    },
+    "Groovy": {
+        "font": "file-icons",
+        "char": "\uE904"
+    },
+    "Grunt": {
+        "font": "MFixx",
+        "char": "\uE903"
+    },
+    "Gulp": {
+        "font": "file-icons",
+        "char": "\uE610"
+    },
+    "Hacker News": {
+        "font": "DevOpIcons",
+        "char": "\uE61A"
+    },
+    "Haskell": {
+        "font": "MFixx",
+        "char": "\uF121"
+    },
+    "Heroku": {
+        "font": "MFixx",
+        "char": "\uF122"
+    },
+    "HTML5": {
+        "font": "DevOpIcons",
+        "char": "\uE636"
+    },
+    "HTML5, 3D Effects": {
+        "font": "DevOpIcons",
+        "char": "\uE635"
+    },
+    "HTML5, Connectivity": {
+        "font": "DevOpIcons",
+        "char": "\uE634"
+    },
+    "HTML5, Device Access": {
+        "font": "DevOpIcons",
+        "char": "\uE633"
+    },
+    "HTML5, Multimedia": {
+        "font": "DevOpIcons",
+        "char": "\uE632"
+    },
+    "Illustrator": {
+        "font": "DevOpIcons",
+        "char": "\uE6B4"
+    },
+    "IntelliJ": {
+        "font": "DevOpIcons",
+        "char": "\uE6B5"
+    },
+    "Internet Explorer": {
+        "font": "DevOpIcons",
+        "char": "\uE644"
+    },
+    "Ionic": {
+        "font": "DevOpIcons",
+        "char": "\uE6A9"
+    },
+    "Java": {
+        "font": "MFixx",
+        "char": "\uF125"
+    },
+    "JavaScript": {
+        "font": "MFixx",
+        "char": "\uF128"
+    },
+    "JavaScript, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE681"
+    },
+    "JavaScript, Shield": {
+        "font": "DevOpIcons",
+        "char": "\uE64F"
+    },
+    "Jekyll": {
+        "font": "DevOpIcons",
+        "char": "\uE60D"
+    },
+    "Jenkins": {
+        "font": "file-icons",
+        "char": "\uE667"
+    },
+    "JIRA": {
+        "font": "DevOpIcons",
+        "char": "\uE65C"
+    },
+    "Joomla": {
+        "font": "DevOpIcons",
+        "char": "\uE641"
+    },
+    "jQuery": {
+        "font": "DevOpIcons",
+        "char": "\uE650"
+    },
+    "jQuery UI": {
+        "font": "DevOpIcons",
+        "char": "\uE654"
+    },
+    "Komodo": {
+        "font": "DevOpIcons",
+        "char": "\uE692"
+    },
+    "KrakenJS": {
+        "font": "DevOpIcons",
+        "char": "\uE685"
+    },
+    "KrakenJS, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE684"
+    },
+    "Laravel": {
+        "font": "MFixx",
+        "char": "\uF12C"
+    },
+    "Less": {
+        "font": "DevOpIcons",
+        "char": "\uE658"
+    },
+    "Linux": {
+        "font": "DevOpIcons",
+        "char": "\uE612"
+    },
+    "Magento": {
+        "font": "DevOpIcons",
+        "char": "\uE640"
+    },
+    "MailChimp": {
+        "font": "DevOpIcons",
+        "char": "\uE69A"
+    },
+    "Markdown": {
+        "font": "DevOpIcons",
+        "char": "\uE63E"
+    },
+    "Materialize": {
+        "font": "DevOpIcons",
+        "char": "\uE6B6"
+    },
+    "Meteor": {
+        "font": "file-icons",
+        "char": "\uE6A5"
+    },
+    "Meteor, Full": {
+        "font": "DevOpIcons",
+        "char": "\uE6A6"
+    },
+    "MIT License": {
+        "font": "DevOpIcons",
+        "char": "\uE68B"
+    },
+    "Modernizr": {
+        "font": "DevOpIcons",
+        "char": "\uE620"
+    },
+    "MongoDB": {
+        "font": "MFixx",
+        "char": "\uF135"
+    },
+    "MooTools": {
+        "font": "DevOpIcons",
+        "char": "\uE690"
+    },
+    "MooTools, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE68F"
+    },
+    "Mozilla": {
+        "font": "DevOpIcons",
+        "char": "\uE686"
+    },
+    "mSQL Server": {
+        "font": "MFixx",
+        "char": "\uF136"
+    },
+    "MySQL": {
+        "font": "MFixx",
+        "char": "\uF137"
+    },
+    "Nancy": {
+        "font": "DevOpIcons",
+        "char": "\uE666"
+    },
+    "Net Magazine": {
+        "font": "DevOpIcons",
+        "char": "\uE62E"
+    },
+    "NetBeans": {
+        "font": "DevOpIcons",
+        "char": "\uE69B"
+    },
+    "nginx": {
+        "font": "MFixx",
+        "char": "\uF13A"
+    },
+    "NodeJS": {
+        "font": "MFixx",
+        "char": "\uF13D"
+    },
+    "NodeJS, Small": {
+        "font": "DevOpIcons",
+        "char": "\uE618"
+    },
+    "NPM": {
+        "font": "file-icons",
+        "char": "\uE91C"
+    },
+    "OneDrive": {
+        "font": "DevOpIcons",
+        "char": "\uE662"
+    },
+    "Open Source": {
+        "font": "DevOpIcons",
+        "char": "\uE671"
+    },
+    "OpenShift": {
+        "font": "DevOpIcons",
+        "char": "\uE6B7"
+    },
+    "Opera": {
+        "font": "DevOpIcons",
+        "char": "\uE646"
+    },
+    "Perl": {
+        "font": "MFixx",
+        "char": "\uF142"
+    },
+    "PhoneGap": {
+        "font": "MFixx",
+        "char": "\uF144"
+    },
+    "Photoshop": {
+        "font": "DevOpIcons",
+        "char": "\uE6B8"
+    },
+    "PHP": {
+        "font": "MFixx",
+        "char": "\uF146"
+    },
+    "PostgreSQL": {
+        "font": "MFixx",
+        "char": "\uF14A"
+    },
+    "Prolog": {
+        "font": "DevOpIcons",
+        "char": "\uE6A1"
+    },
+    "Python": {
+        "font": "MFixx",
+        "char": "\uF14C"
+    },
+    "Rackspace": {
+        "font": "DevOpIcons",
+        "char": "\uE6B9"
+    },
+    "Raphael": {
+        "font": "DevOpIcons",
+        "char": "\uE65F"
+    },
+    "Rasberry Pi": {
+        "font": "DevOpIcons",
+        "char": "\uE622"
+    },
+    "React": {
+        "font": "DevOpIcons",
+        "char": "\uE6BA"
+    },
+    "Red Hat": {
+        "font": "MFixx",
+        "char": "\uF14E"
+    },
+    "Redis": {
+        "font": "MFixx",
+        "char": "\uF14F"
+    },
+    "RequireJS": {
+        "font": "DevOpIcons",
+        "char": "\uE670"
+    },
+    "Responsive": {
+        "font": "DevOpIcons",
+        "char": "\uE697"
+    },
+    "Ruby": {
+        "font": "MFixx",
+        "char": "\uF150"
+    },
+    "Ruby on Rails": {
+        "font": "DevOpIcons",
+        "char": "\uE63B"
+    },
+    "Ruby, Rough": {
+        "font": "DevOpIcons",
+        "char": "\uE691"
+    },
+    "Rust": {
+        "font": "DevOpIcons",
+        "char": "\uE6A8"
+    },
+    "Safari": {
+        "font": "DevOpIcons",
+        "char": "\uE648"
+    },
+    "Sass": {
+        "font": "DevOpIcons",
+        "char": "\uE64B"
+    },
+    "Scala": {
+        "font": "MFixx",
+        "char": "\uF154"
+    },
+    "ScriptCS": {
+        "font": "DevOpIcons",
+        "char": "\uE6BC"
+    },
+    "Scrum": {
+        "font": "DevOpIcons",
+        "char": "\uE6A0"
+    },
+    "Sencha Touch": {
+        "font": "DevOpIcons",
+        "char": "\uE68C"
+    },
+    "SizzleJS": {
+        "font": "DevOpIcons",
+        "char": "\uE688"
+    },
+    "Smashing Magazine": {
+        "font": "DevOpIcons",
+        "char": "\uE62D"
+    },
+    "Snap.svg": {
+        "font": "DevOpIcons",
+        "char": "\uE65E"
+    },
+    "Spark": {
+        "font": "DevOpIcons",
+        "char": "\uE6BD"
+    },
+    "SQLlite": {
+        "font": "DevOpIcons",
+        "char": "\uE6C4"
+    },
+    "Stack Overflow": {
+        "font": "DevOpIcons",
+        "char": "\uE610"
+    },
+    "Streamline": {
+        "font": "DevOpIcons",
+        "char": "\uE605"
+    },
+    "Stylus": {
+        "font": "file-icons",
+        "char": "\u0073"
+    },
+    "Sublime": {
+        "font": "file-icons",
+        "char": "\uE986"
+    },
+    "Swift": {
+        "font": "DevOpIcons",
+        "char": "\uE655"
+    },
+    "Symfony": {
+        "font": "MFixx",
+        "char": "\uF15D"
+    },
+    "Symfony, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE657"
+    },
+    "TechCrunch": {
+        "font": "DevOpIcons",
+        "char": "\uE62C"
+    },
+    "Terminal": {
+        "font": "file-icons",
+        "char": "\uF0C8"
+    },
+    "Terminal, Badge": {
+        "font": "DevOpIcons",
+        "char": "\uE6A2"
+    },
+    "Travis": {
+        "font": "DevOpIcons",
+        "char": "\uE67E"
+    },
+    "Trello": {
+        "font": "DevOpIcons",
+        "char": "\uE65A"
+    },
+    "TYPO3": {
+        "font": "DevOpIcons",
+        "char": "\uE672"
+    },
+    "Ubuntu": {
+        "font": "MFixx",
+        "char": "\uF15F"
+    },
+    "UI Kit": {
+        "font": "DevOpIcons",
+        "char": "\uE673"
+    },
+    "Unity": {
+        "font": "DevOpIcons",
+        "char": "\uE621"
+    },
+    "Vim": {
+        "font": "DevOpIcons",
+        "char": "\uE6C5"
+    },
+    "Visual Studio": {
+        "font": "DevOpIcons",
+        "char": "\uE60C"
+    },
+    "W3C": {
+        "font": "file-icons",
+        "char": "\uEBAC"
+    },
+    "Web Platform": {
+        "font": "DevOpIcons",
+        "char": "\uE66F"
+    },
+    "Windows": {
+        "font": "DevOpIcons",
+        "char": "\uE60F"
+    },
+    "WordPress": {
+        "font": "MFixx",
+        "char": "\uF161"
+    },
+    "Yahoo": {
+        "font": "DevOpIcons",
+        "char": "\uE615"
+    },
+    "Yahoo, Small": {
+        "font": "DevOpIcons",
+        "char": "\uE62B"
+    },
+    "Yeoman": {
+        "font": "DevOpIcons",
+        "char": "\uE67A"
+    },
+    "Yii": {
+        "font": "DevOpIcons",
+        "char": "\uE682"
+    },
+    "Zend": {
+        "font": "DevOpIcons",
+        "char": "\uE678"
+    },
+    "1C": {
+        "font": "file-icons",
+        "char": "\uA5EA"
+    },
+    "1C, Alt": {
+        "font": "file-icons",
+        "char": "\uEA28"
+    },
+    "3D Model": {
+        "font": "file-icons",
+        "char": "\uE9E8"
+    },
+    "3DS Max": {
+        "font": "file-icons",
+        "char": "\uE900"
+    },
+    "4D": {
+        "font": "file-icons",
+        "char": "\uEB73"
+    },
+    "A+": {
+        "font": "file-icons",
+        "char": "\uEB79"
+    },
+    "ABAP": {
+        "font": "file-icons",
+        "char": "\uE92B"
+    },
+    "ABIF": {
+        "font": "file-icons",
+        "char": "\uEA4E"
+    },
+    "Acre": {
+        "font": "file-icons",
+        "char": "\u237A"
+    },
+    "ActionScript": {
+        "font": "file-icons",
+        "char": "\uE92E"
+    },
+    "Ada": {
+        "font": "file-icons",
+        "char": "\uE90B"
+    },
+    "Adobe": {
+        "font": "file-icons",
+        "char": "\u1D235"
+    },
+    "Adobe Acrobat": {
+        "font": "file-icons",
+        "char": "\uEB5F"
+    },
+    "Adobe After Effects": {
+        "font": "file-icons",
+        "char": "\uE9F3"
+    },
+    "Adobe Animate": {
+        "font": "file-icons",
+        "char": "\uEB41"
+    },
+    "Adobe Audition": {
+        "font": "file-icons",
+        "char": "\u3373"
+    },
+    "Adobe Bridge": {
+        "font": "file-icons",
+        "char": "\uEB61"
+    },
+    "Adobe Character Animator": {
+        "font": "file-icons",
+        "char": "\uEB62"
+    },
+    "Adobe Creative Cloud": {
+        "font": "file-icons",
+        "char": "\uEB5E"
+    },
+    "Adobe Dimension": {
+        "font": "file-icons",
+        "char": "\uEB63"
+    },
+    "Adobe Dreamweaver": {
+        "font": "file-icons",
+        "char": "\uEB64"
+    },
+    "Adobe Flash": {
+        "font": "file-icons",
+        "char": "\uEB43"
+    },
+    "Adobe Fuse": {
+        "font": "file-icons",
+        "char": "\uEB65"
+    },
+    "Adobe Illustrator": {
+        "font": "file-icons",
+        "char": "\uE6B4"
+    },
+    "Adobe InCopy": {
+        "font": "file-icons",
+        "char": "\u1F18B"
+    },
+    "Adobe InDesign": {
+        "font": "file-icons",
+        "char": "\uE9F4"
+    },
+    "Adobe Lightroom": {
+        "font": "file-icons",
+        "char": "\uEB67"
+    },
+    "Adobe Media Encoder": {
+        "font": "file-icons",
+        "char": "\uEB68"
+    },
+    "Adobe Photoshop": {
+        "font": "file-icons",
+        "char": "\uE6B8"
+    },
+    "Adobe Prelude": {
+        "font": "file-icons",
+        "char": "\uEB69"
+    },
+    "Adobe Premiere": {
+        "font": "file-icons",
+        "char": "\uE9F5"
+    },
+    "Adobe Premiere Rush": {
+        "font": "file-icons",
+        "char": "\uEB6A"
+    },
+    "Adobe XD": {
+        "font": "file-icons",
+        "char": "\uEB6B"
+    },
+    "Aeternity": {
+        "font": "file-icons",
+        "char": "\u00E6"
+    },
+    "AffectScript": {
+        "font": "file-icons",
+        "char": "\uEB2C"
+    },
+    "AffinityDesigner": {
+        "font": "file-icons",
+        "char": "\uEABB"
+    },
+    "Agda": {
+        "font": "file-icons",
+        "char": "\u1315A"
+    },
+    "Akka": {
+        "font": "file-icons",
+        "char": "\uEA0E"
+    },
+    "Alacritty": {
+        "font": "file-icons",
+        "char": "\uEB27"
+    },
+    "Alacritty, Alt": {
+        "font": "file-icons",
+        "char": "\uEB28"
+    },
+    "Alex": {
+        "font": "file-icons",
+        "char": "\u29CB"
+    },
+    "Alloy": {
+        "font": "file-icons",
+        "char": "\uE935"
+    },
+    "Alpine Linux": {
+        "font": "file-icons",
+        "char": "\uE9FF"
+    },
+    "AMD": {
+        "font": "file-icons",
+        "char": "\uEB59"
+    },
+    "AmigaOS": {
+        "font": "file-icons",
+        "char": "\u26BD"
+    },
+    "AMPL": {
+        "font": "file-icons",
+        "char": "\uE94E"
+    },
+    "AmuseWiki": {
+        "font": "file-icons",
+        "char": "\uEB32"
+    },
+    "Analytica": {
+        "font": "file-icons",
+        "char": "\uEB7D"
+    },
+    "AngelScript": {
+        "font": "file-icons",
+        "char": "\uEA5B"
+    },
+    "AnimeStudio": {
+        "font": "file-icons",
+        "char": "\uEAED"
+    },
+    "Ansible": {
+        "font": "file-icons",
+        "char": "\u24B6"
+    },
+    "Ansible, Alt": {
+        "font": "file-icons",
+        "char": "\u0061"
+    },
+    "ANTLR": {
+        "font": "file-icons",
+        "char": "\uE92C"
+    },
+    "Antwar": {
+        "font": "file-icons",
+        "char": "\u2591"
+    },
+    "AnyScript": {
+        "font": "file-icons",
+        "char": "\uEACF"
+    },
+    "Apache ANT": {
+        "font": "file-icons",
+        "char": "\uE93E"
+    },
+    "API Blueprint": {
+        "font": "file-icons",
+        "char": "\uE92D"
+    },
+    "API Extractor": {
+        "font": "file-icons",
+        "char": "\uEB99"
+    },
+    "APL": {
+        "font": "file-icons",
+        "char": "\u234B"
+    },
+    "APL, Old": {
+        "font": "file-icons",
+        "char": "\uE909"
+    },
+    "Apollo": {
+        "font": "file-icons",
+        "char": "\u1F110"
+    },
+    "Apollo Guidance Computer (AGC)": {
+        "font": "file-icons",
+        "char": "\uEB54"
+    },
+    "Appveyor": {
+        "font": "file-icons",
+        "char": "\uE923"
+    },
+    "Arc": {
+        "font": "file-icons",
+        "char": "\uE92F"
+    },
+    "Arch Linux": {
+        "font": "MFixx",
+        "char": "\u0041"
+    },
+    "Arduino": {
+        "font": "file-icons",
+        "char": "\uE930"
+    },
+    "ARM": {
+        "font": "file-icons",
+        "char": "\uEB5B"
+    },
+    "ArtText": {
+        "font": "file-icons",
+        "char": "\u24D0"
+    },
+    "AsciiDoc": {
+        "font": "file-icons",
+        "char": "\uE918"
+    },
+    "Asciidoctor": {
+        "font": "file-icons",
+        "char": "\uEAC7"
+    },
+    "Assembly, AGC": {
+        "font": "file-icons",
+        "char": "\uEB53"
+    },
+    "Assembly, AMD": {
+        "font": "file-icons",
+        "char": "\uEB52"
+    },
+    "Assembly, ARM": {
+        "font": "file-icons",
+        "char": "\uEB51"
+    },
+    "Assembly, AT&T": {
+        "font": "file-icons",
+        "char": "\uEB50"
+    },
+    "Assembly, AVR": {
+        "font": "file-icons",
+        "char": "\uEB6C"
+    },
+    "Assembly, Generic": {
+        "font": "file-icons",
+        "char": "\uEB4F"
+    },
+    "Assembly, Hitachi": {
+        "font": "file-icons",
+        "char": "\uEB60"
+    },
+    "Assembly, Intel": {
+        "font": "file-icons",
+        "char": "\uEB4E"
+    },
+    "Assembly, Motorola": {
+        "font": "file-icons",
+        "char": "\uEB4D"
+    },
+    "Assembly, PPC": {
+        "font": "file-icons",
+        "char": "\uEB4C"
+    },
+    "Assembly, RISC-V": {
+        "font": "file-icons",
+        "char": "\uEB4B"
+    },
+    "Assembly, SPARC": {
+        "font": "file-icons",
+        "char": "\uEB4A"
+    },
+    "Assembly, VAX": {
+        "font": "file-icons",
+        "char": "\uEB48"
+    },
+    "Assembly, Zilog": {
+        "font": "file-icons",
+        "char": "\uEB47"
+    },
+    "Asymptote": {
+        "font": "file-icons",
+        "char": "\uEAE3"
+    },
+    "Asymptote, Alt": {
+        "font": "file-icons",
+        "char": "\uEAE5"
+    },
+    "AT&T": {
+        "font": "file-icons",
+        "char": "\uEB55"
+    },
+    "Atoum": {
+        "font": "file-icons",
+        "char": "\u2649"
+    },
+    "ATS": {
+        "font": "file-icons",
+        "char": "\uE934"
+    },
+    "Audacity": {
+        "font": "file-icons",
+        "char": "\uE9F9"
+    },
+    "Augeas": {
+        "font": "file-icons",
+        "char": "\uE931"
+    },
+    "Aurelia": {
+        "font": "file-icons",
+        "char": "\uEA48"
+    },
+    "AutoHotkey": {
+        "font": "file-icons",
+        "char": "\uE932"
+    },
+    "AutoIt": {
+        "font": "file-icons",
+        "char": "\uE933"
+    },
+    "Automator": {
+        "font": "file-icons",
+        "char": "\uEBB4"
+    },
+    "AVR": {
+        "font": "file-icons",
+        "char": "\uEB6D"
+    },
+    "Avro": {
+        "font": "file-icons",
+        "char": "\uEAA3"
+    },
+    "Awk": {
+        "font": "file-icons",
+        "char": "\u1F427"
+    },
+    "Azure Pipelines": {
+        "font": "file-icons",
+        "char": "\u1F680"
+    },
+    "Babel": {
+        "font": "file-icons",
+        "char": "\uE91F"
+    },
+    "Ballerina": {
+        "font": "file-icons",
+        "char": "\uEAC8"
+    },
+    "Bazaar": {
+        "font": "file-icons",
+        "char": "\uEACD"
+    },
+    "Bazel": {
+        "font": "file-icons",
+        "char": "\uEAD2"
+    },
+    "Bazel, Old": {
+        "font": "file-icons",
+        "char": "\uEA5A"
+    },
+    "Behat": {
+        "font": "file-icons",
+        "char": "\uEA89"
+    },
+    "BEM": {
+        "font": "file-icons",
+        "char": "\uEA59"
+    },
+    "BibTeX": {
+        "font": "file-icons",
+        "char": "\uE601"
+    },
+    "Biml": {
+        "font": "file-icons",
+        "char": "\uEB29"
+    },
+    "Binder": {
+        "font": "file-icons",
+        "char": "\uEBA4"
+    },
+    "BinTray": {
+        "font": "file-icons",
+        "char": "\uEA6E"
+    },
+    "Bison": {
+        "font": "file-icons",
+        "char": "\u1F402"
+    },
+    "bitHound": {
+        "font": "file-icons",
+        "char": "\uEA2A"
+    },
+    "Blender": {
+        "font": "file-icons",
+        "char": "\uE9FA"
+    },
+    "BlitzBASIC": {
+        "font": "file-icons",
+        "char": "\uEBA5"
+    },
+    "Bloc": {
+        "font": "file-icons",
+        "char": "\uEBA3"
+    },
+    "Bluespec": {
+        "font": "file-icons",
+        "char": "\uE93C"
+    },
+    "BNF": {
+        "font": "file-icons",
+        "char": "\u2A74"
+    },
+    "Boo": {
+        "font": "file-icons",
+        "char": "\uE939"
+    },
+    "Bors": {
+        "font": "file-icons",
+        "char": "\u1F441"
+    },
+    "Bosque": {
+        "font": "file-icons",
+        "char": "\uEB96"
+    },
+    "Brainfuck": {
+        "font": "file-icons",
+        "char": "\uE93A"
+    },
+    "Brakeman": {
+        "font": "file-icons",
+        "char": "\uE9D6"
+    },
+    "Bro": {
+        "font": "file-icons",
+        "char": "\uE93B"
+    },
+    "Broccoli": {
+        "font": "file-icons",
+        "char": "\uE922"
+    },
+    "Brotli": {
+        "font": "file-icons",
+        "char": "\uEAA2"
+    },
+    "Brotli, Old": {
+        "font": "file-icons",
+        "char": "\uEA6C"
+    },
+    "Browserslist": {
+        "font": "file-icons",
+        "char": "\uEA80"
+    },
+    "Browsersync": {
+        "font": "file-icons",
+        "char": "\u0062"
+    },
+    "Brunch": {
+        "font": "file-icons",
+        "char": "\uEA47"
+    },
+    "Buck": {
+        "font": "file-icons",
+        "char": "\uEA46"
+    },
+    "Build Boot": {
+        "font": "file-icons",
+        "char": "\uF103"
+    },
+    "Buildkite": {
+        "font": "file-icons",
+        "char": "\uEBAD"
+    },
+    "Bundler": {
+        "font": "file-icons",
+        "char": "\uEA45"
+    },
+    "BYOND": {
+        "font": "file-icons",
+        "char": "\uE962"
+    },
+    "C#": {
+        "font": "MFixx",
+        "char": "\uF10C"
+    },
+    "C# Script": {
+        "font": "file-icons",
+        "char": "\uE9E2"
+    },
+    "C++": {
+        "font": "MFixx",
+        "char": "\uF10B"
+    },
+    "Cabal": {
+        "font": "file-icons",
+        "char": "\uE9C2"
+    },
+    "Caddy": {
+        "font": "file-icons",
+        "char": "\u1F512"
+    },
+    "Caddy, Old": {
+        "font": "file-icons",
+        "char": "\uEA58"
+    },
+    "Caffe": {
+        "font": "file-icons",
+        "char": "\uEA9A"
+    },
+    "Caffe2": {
+        "font": "file-icons",
+        "char": "\uEAB6"
+    },
+    "Cairo": {
+        "font": "file-icons",
+        "char": "\uEA92"
+    },
+    "Cake": {
+        "font": "file-icons",
+        "char": "\uE9E3"
+    },
+    "Cakefile": {
+        "font": "file-icons",
+        "char": "\uE924"
+    },
+    "CakePHP": {
+        "font": "file-icons",
+        "char": "\uEA43"
+    },
+    "CakePHP, Old": {
+        "font": "file-icons",
+        "char": "\uE9D3"
+    },
+    "Calva": {
+        "font": "file-icons",
+        "char": "\uEBA1"
+    },
+    "Carthage": {
+        "font": "file-icons",
+        "char": "\uEA98"
+    },
+    "CASC": {
+        "font": "file-icons",
+        "char": "\uEBB6"
+    },
+    "Ceylon": {
+        "font": "file-icons",
+        "char": "\uE94F"
+    },
+    "Chai": {
+        "font": "file-icons",
+        "char": "\u0063"
+    },
+    "Chapel": {
+        "font": "file-icons",
+        "char": "\uE950"
+    },
+    "ChartJS": {
+        "font": "file-icons",
+        "char": "\uEA0B"
+    },
+    "Cheetah3D": {
+        "font": "file-icons",
+        "char": "\u1F406"
+    },
+    "Chef": {
+        "font": "file-icons",
+        "char": "\uEA42"
+    },
+    "Chocolatey": {
+        "font": "file-icons",
+        "char": "\u1F36B"
+    },
+    "ChucK": {
+        "font": "file-icons",
+        "char": "\uE943"
+    },
+    "CircleCI": {
+        "font": "file-icons",
+        "char": "\uEA12"
+    },
+    "Cirru": {
+        "font": "file-icons",
+        "char": "\uE951"
+    },
+    "CKEditor": {
+        "font": "file-icons",
+        "char": "\uEA0C"
+    },
+    "Clarion": {
+        "font": "file-icons",
+        "char": "\uE952"
+    },
+    "Clean": {
+        "font": "file-icons",
+        "char": "\uE95B"
+    },
+    "Click": {
+        "font": "file-icons",
+        "char": "\uE95C"
+    },
+    "CLIPS": {
+        "font": "file-icons",
+        "char": "\uE940"
+    },
+    "ClojureJS": {
+        "font": "file-icons",
+        "char": "\uF104"
+    },
+    "Closure Template": {
+        "font": "file-icons",
+        "char": "\uEA82"
+    },
+    "CloudFoundry": {
+        "font": "file-icons",
+        "char": "\uEAD0"
+    },
+    "Cmake": {
+        "font": "file-icons",
+        "char": "\uE93F"
+    },
+    "CNAB": {
+        "font": "file-icons",
+        "char": "\uEBB5"
+    },
+    "COBOL": {
+        "font": "file-icons",
+        "char": "\uEA44"
+    },
+    "CocoaPods": {
+        "font": "file-icons",
+        "char": "\uEA97"
+    },
+    "Codacy": {
+        "font": "file-icons",
+        "char": "\uEA8B"
+    },
+    "Code Climate": {
+        "font": "file-icons",
+        "char": "\uE9D5"
+    },
+    "Codecov": {
+        "font": "file-icons",
+        "char": "\u2602"
+    },
+    "CodeKit": {
+        "font": "file-icons",
+        "char": "\uEA41"
+    },
+    "CodeMeta": {
+        "font": "file-icons",
+        "char": "\uEB8F"
+    },
+    "CodeMirror": {
+        "font": "file-icons",
+        "char": "\uEA0D"
+    },
+    "CodeShip": {
+        "font": "file-icons",
+        "char": "\uEA6A"
+    },
+    "ColdFusion": {
+        "font": "file-icons",
+        "char": "\uE929"
+    },
+    "Commitizen": {
+        "font": "file-icons",
+        "char": "\uEBB3"
+    },
+    "CommitLint": {
+        "font": "file-icons",
+        "char": "\u1F191"
+    },
+    "Common Lisp": {
+        "font": "file-icons",
+        "char": "\uE972"
+    },
+    "Component Pascal": {
+        "font": "file-icons",
+        "char": "\uE942"
+    },
+    "Computable Document Format": {
+        "font": "file-icons",
+        "char": "\uEB46"
+    },
+    "Conan": {
+        "font": "file-icons",
+        "char": "\uEAD1"
+    },
+    "Conda": {
+        "font": "file-icons",
+        "char": "\uEB3C"
+    },
+    "Config": {
+        "font": "file-icons",
+        "char": "\uF07C"
+    },
+    "Config, CoffeeScript": {
+        "font": "file-icons",
+        "char": "\uEB18"
+    },
+    "Config, Go": {
+        "font": "file-icons",
+        "char": "\uEB12"
+    },
+    "Config, Haskell": {
+        "font": "file-icons",
+        "char": "\uEB14"
+    },
+    "Config, JS": {
+        "font": "file-icons",
+        "char": "\uEB1A"
+    },
+    "Config, Perl": {
+        "font": "file-icons",
+        "char": "\uEB19"
+    },
+    "Config, Python": {
+        "font": "file-icons",
+        "char": "\uEB15"
+    },
+    "Config, React": {
+        "font": "file-icons",
+        "char": "\uEB16"
+    },
+    "Config, Ruby": {
+        "font": "file-icons",
+        "char": "\uEB17"
+    },
+    "Config, Rust": {
+        "font": "file-icons",
+        "char": "\uEB13"
+    },
+    "Config, TypeScript": {
+        "font": "file-icons",
+        "char": "\uEB1B"
+    },
+    "CoNLL": {
+        "font": "file-icons",
+        "char": "\uEAA6"
+    },
+    "Coq": {
+        "font": "file-icons",
+        "char": "\uE95F"
+    },
+    "Cordova": {
+        "font": "file-icons",
+        "char": "\uEA11"
+    },
+    "CorelDRAW": {
+        "font": "file-icons",
+        "char": "\uEA90"
+    },
+    "CorelDRAW, Alt": {
+        "font": "file-icons",
+        "char": "\uEA91"
+    },
+    "Coveralls": {
+        "font": "file-icons",
+        "char": "\u272A"
+    },
+    "CPAN": {
+        "font": "file-icons",
+        "char": "\uEA87"
+    },
+    "CpcdosC+": {
+        "font": "file-icons",
+        "char": "\uEB8D"
+    },
+    "Craft Tweaker": {
+        "font": "file-icons",
+        "char": "\uEB89"
+    },
+    "Creole": {
+        "font": "file-icons",
+        "char": "\uE95E"
+    },
+    "Crowdin": {
+        "font": "file-icons",
+        "char": "\uEAD3"
+    },
+    "Crystal": {
+        "font": "file-icons",
+        "char": "\uE902"
+    },
+    "CSound": {
+        "font": "file-icons",
+        "char": "\uE9F0"
+    },
+    "Cubit": {
+        "font": "file-icons",
+        "char": "\uEB92"
+    },
+    "Cucumber": {
+        "font": "file-icons",
+        "char": "\uF02B"
+    },
+    "Cuneiform": {
+        "font": "file-icons",
+        "char": "\uEB76"
+    },
+    "Curl (language)": {
+        "font": "file-icons",
+        "char": "\uEB7A"
+    },
+    "cURL (program)": {
+        "font": "file-icons",
+        "char": "\u002F"
+    },
+    "Curry": {
+        "font": "file-icons",
+        "char": "\uEB78"
+    },
+    "CVS": {
+        "font": "file-icons",
+        "char": "\u1F41F"
+    },
+    "CWL": {
+        "font": "file-icons",
+        "char": "\u29D9"
+    },
+    "Cython": {
+        "font": "file-icons",
+        "char": "\uE963"
+    },
+    "D3": {
+        "font": "file-icons",
+        "char": "\uEA10"
+    },
+    "Dafny": {
+        "font": "file-icons",
+        "char": "\uEB8C"
+    },
+    "Darcs": {
+        "font": "file-icons",
+        "char": "\uE964"
+    },
+    "Dashboard": {
+        "font": "file-icons",
+        "char": "\uF07D"
+    },
+    "DataWeave": {
+        "font": "file-icons",
+        "char": "\uEA99"
+    },
+    "dBASE": {
+        "font": "file-icons",
+        "char": "\uE9F1"
+    },
+    "Default": {
+        "font": "file-icons",
+        "char": "\u1F5CC"
+    },
+    "Delphi": {
+        "font": "file-icons",
+        "char": "\uEA40"
+    },
+    "Deno": {
+        "font": "file-icons",
+        "char": "\uEAEF"
+    },
+    "Dependabot": {
+        "font": "file-icons",
+        "char": "\uEB3E"
+    },
+    "DevContainer": {
+        "font": "file-icons",
+        "char": "\uEB83"
+    },
+    "DeviceTree": {
+        "font": "file-icons",
+        "char": "\uEA57"
+    },
+    "Dhall": {
+        "font": "file-icons",
+        "char": "\u1F58B"
+    },
+    "Dia": {
+        "font": "file-icons",
+        "char": "\uEAB5"
+    },
+    "Diff": {
+        "font": "file-icons",
+        "char": "\uE960"
+    },
+    "Digdag": {
+        "font": "file-icons",
+        "char": "\uEB03"
+    },
+    "DNA": {
+        "font": "file-icons",
+        "char": "\u2624"
+    },
+    "DocBook": {
+        "font": "file-icons",
+        "char": "\u13167"
+    },
+    "Dockerfile": {
+        "font": "file-icons",
+        "char": "\uF106"
+    },
+    "Doclets": {
+        "font": "file-icons",
+        "char": "\uEA3F"
+    },
+    "DocPad": {
+        "font": "file-icons",
+        "char": "\u21B9"
+    },
+    "Docz": {
+        "font": "file-icons",
+        "char": "\uEB21"
+    },
+    "Dogescript": {
+        "font": "file-icons",
+        "char": "\uE946"
+    },
+    "DOM": {
+        "font": "file-icons",
+        "char": "\uEA71"
+    },
+    "DoneJS": {
+        "font": "file-icons",
+        "char": "\u1F3C1"
+    },
+    "DOSBox": {
+        "font": "file-icons",
+        "char": "\uEAF2"
+    },
+    "DOSBox, Alt": {
+        "font": "file-icons",
+        "char": "\uEAF0"
+    },
+    "doT.js": {
+        "font": "file-icons",
+        "char": "\uEB0B"
+    },
+    "Doxygen": {
+        "font": "file-icons",
+        "char": "\uE928"
+    },
+    "DragonflyBSD": {
+        "font": "file-icons",
+        "char": "\uEAFD"
+    },
+    "Dragula": {
+        "font": "file-icons",
+        "char": "\u1F44C"
+    },
+    "draw.io": {
+        "font": "file-icons",
+        "char": "\uEB93"
+    },
+    "Drone": {
+        "font": "file-icons",
+        "char": "\uEA3D"
+    },
+    "DUB": {
+        "font": "file-icons",
+        "char": "\uEBA2"
+    },
+    "DVC": {
+        "font": "file-icons",
+        "char": "\uEB98"
+    },
+    "Dyalog": {
+        "font": "file-icons",
+        "char": "\uE90C"
+    },
+    "DyLib": {
+        "font": "file-icons",
+        "char": "\uEA15"
+    },
+    "E": {
+        "font": "file-icons",
+        "char": "\u0045"
+    },
+    "Eagle": {
+        "font": "file-icons",
+        "char": "\uE965"
+    },
+    "EasyBuild": {
+        "font": "file-icons",
+        "char": "\uEA85"
+    },
+    "eC": {
+        "font": "file-icons",
+        "char": "\uE9C9"
+    },
+    "Ecere": {
+        "font": "file-icons",
+        "char": "\uE966"
+    },
+    "ECLiPSe (language)": {
+        "font": "file-icons",
+        "char": "\uEB80"
+    },
+    "Edge": {
+        "font": "file-icons",
+        "char": "\uEA78"
+    },
+    "EditorConfig": {
+        "font": "file-icons",
+        "char": "\uEA1B"
+    },
+    "Eiffel": {
+        "font": "file-icons",
+        "char": "\uE967"
+    },
+    "EJS": {
+        "font": "file-icons",
+        "char": "\uEA4B"
+    },
+    "Electron": {
+        "font": "file-icons",
+        "char": "\uEA27"
+    },
+    "ElementaryOS": {
+        "font": "file-icons",
+        "char": "\u24D4"
+    },
+    "Elm": {
+        "font": "file-icons",
+        "char": "\uF102"
+    },
+    "Emacs": {
+        "font": "file-icons",
+        "char": "\uE926"
+    },
+    "EmberScript": {
+        "font": "file-icons",
+        "char": "\uE968"
+    },
+    "Ensime": {
+        "font": "file-icons",
+        "char": "\uEAD4"
+    },
+    "EQ": {
+        "font": "file-icons",
+        "char": "\uEA0A"
+    },
+    "ESDoc": {
+        "font": "file-icons",
+        "char": "\uEA5C"
+    },
+    "ESLint": {
+        "font": "file-icons",
+        "char": "\uEA0F"
+    },
+    "ESLint, Old": {
+        "font": "file-icons",
+        "char": "\uE90E"
+    },
+    "Expo": {
+        "font": "file-icons",
+        "char": "\uEB71"
+    },
+    "Fabfile": {
+        "font": "file-icons",
+        "char": "\uE94B"
+    },
+    "Fabric": {
+        "font": "file-icons",
+        "char": "\u1F4DC"
+    },
+    "Factor": {
+        "font": "file-icons",
+        "char": "\uE96A"
+    },
+    "Falcon": {
+        "font": "file-icons",
+        "char": "\uEAE4"
+    },
+    "Fancy": {
+        "font": "file-icons",
+        "char": "\uE96B"
+    },
+    "Fantom": {
+        "font": "file-icons",
+        "char": "\uE96F"
+    },
+    "Fauna": {
+        "font": "file-icons",
+        "char": "\u13168"
+    },
+    "Faust": {
+        "font": "file-icons",
+        "char": "\u22C0"
+    },
+    "FBX": {
+        "font": "file-icons",
+        "char": "\uE9FC"
+    },
+    "Fexl": {
+        "font": "file-icons",
+        "char": "\uEB20"
+    },
+    "FFmpeg": {
+        "font": "file-icons",
+        "char": "\uEA22"
+    },
+    "Fiddle": {
+        "font": "file-icons",
+        "char": "\u24BB"
+    },
+    "Final Draft": {
+        "font": "file-icons",
+        "char": "\u1D4BB"
+    },
+    "Finder": {
+        "font": "file-icons",
+        "char": "\uE9E9"
+    },
+    "Firebase Bolt": {
+        "font": "file-icons",
+        "char": "\u26A1"
+    },
+    "Flask": {
+        "font": "file-icons",
+        "char": "\u1F704"
+    },
+    "Floobits": {
+        "font": "file-icons",
+        "char": "\uEAD5"
+    },
+    "Flow": {
+        "font": "file-icons",
+        "char": "\uE921"
+    },
+    "Flutter": {
+        "font": "file-icons",
+        "char": "\uEAEB"
+    },
+    "Flux": {
+        "font": "file-icons",
+        "char": "\uE969"
+    },
+    "Font": {
+        "font": "file-icons",
+        "char": "\uE90F"
+    },
+    "Font, Bitmap": {
+        "font": "file-icons",
+        "char": "\uEAAB"
+    },
+    "Font, Outline": {
+        "font": "file-icons",
+        "char": "\uEAAA"
+    },
+    "FontForge": {
+        "font": "file-icons",
+        "char": "\uFB00"
+    },
+    "For the Record": {
+        "font": "file-icons",
+        "char": "\u2933"
+    },
+    "Fork": {
+        "font": "file-icons",
+        "char": "\u2442"
+    },
+    "Fortran": {
+        "font": "file-icons",
+        "char": "\uE90A"
+    },
+    "FOSSA": {
+        "font": "file-icons",
+        "char": "\uEAC3"
+    },
+    "Fossil": {
+        "font": "file-icons",
+        "char": "\uEAD6"
+    },
+    "Fountain": {
+        "font": "file-icons",
+        "char": "\u1F135"
+    },
+    "Franca": {
+        "font": "file-icons",
+        "char": "\uEA56"
+    },
+    "FreeDesktop": {
+        "font": "file-icons",
+        "char": "\uEB07"
+    },
+    "FreeDOS": {
+        "font": "file-icons",
+        "char": "\uEAF1"
+    },
+    "FreeMarker": {
+        "font": "file-icons",
+        "char": "\uE970"
+    },
+    "FreeMat": {
+        "font": "file-icons",
+        "char": "\uEB7F"
+    },
+    "Frege": {
+        "font": "file-icons",
+        "char": "\uE96E"
+    },
+    "ftHTML": {
+        "font": "file-icons",
+        "char": "\uEB97"
+    },
+    "FuelUX": {
+        "font": "file-icons",
+        "char": "\uEA09"
+    },
+    "FuseBox": {
+        "font": "file-icons",
+        "char": "\uEAD7"
+    },
+    "Futhark": {
+        "font": "file-icons",
+        "char": "\uEB77"
+    },
+    "Galaxy": {
+        "font": "file-icons",
+        "char": "\uEB74"
+    },
+    "Galen": {
+        "font": "file-icons",
+        "char": "\uEAD8"
+    },
+    "GameMaker": {
+        "font": "file-icons",
+        "char": "\uE975"
+    },
+    "GAMS": {
+        "font": "file-icons",
+        "char": "\uE973"
+    },
+    "GAP": {
+        "font": "file-icons",
+        "char": "\uE971"
+    },
+    "Gatsby": {
+        "font": "file-icons",
+        "char": "\u24BC"
+    },
+    "GAUSS": {
+        "font": "file-icons",
+        "char": "\uEB7E"
+    },
+    "GDB": {
+        "font": "file-icons",
+        "char": "\uEA08"
+    },
+    "Genshi": {
+        "font": "file-icons",
+        "char": "\uE976"
+    },
+    "GenStat": {
+        "font": "file-icons",
+        "char": "\u223F"
+    },
+    "Gentoo": {
+        "font": "MFixx",
+        "char": "\uE905"
+    },
+    "Ghostscript": {
+        "font": "file-icons",
+        "char": "\uEA8F"
+    },
+    "GIMP": {
+        "font": "file-icons",
+        "char": "\uEA88"
+    },
+    "GitLab": {
+        "font": "file-icons",
+        "char": "\uEA3C"
+    },
+    "Gitpod": {
+        "font": "file-icons",
+        "char": "\u1D5A6"
+    },
+    "Glade": {
+        "font": "file-icons",
+        "char": "\uE938"
+    },
+    "Glide": {
+        "font": "file-icons",
+        "char": "\uEACB"
+    },
+    "glTF": {
+        "font": "file-icons",
+        "char": "\uEAA7"
+    },
+    "Glyphs": {
+        "font": "file-icons",
+        "char": "\u0047"
+    },
+    "GN": {
+        "font": "file-icons",
+        "char": "\uEA25"
+    },
+    "Gnuplot": {
+        "font": "file-icons",
+        "char": "\u1F4C8"
+    },
+    "Go, Old": {
+        "font": "file-icons",
+        "char": "\uE624"
+    },
+    "Godot": {
+        "font": "file-icons",
+        "char": "\uE974"
+    },
+    "Golo": {
+        "font": "file-icons",
+        "char": "\uE979"
+    },
+    "GoReleaser": {
+        "font": "file-icons",
+        "char": "\uEB90"
+    },
+    "Gosu": {
+        "font": "file-icons",
+        "char": "\uE97A"
+    },
+    "Gradle": {
+        "font": "MFixx",
+        "char": "\uE904"
+    },
+    "Grammatical Framework": {
+        "font": "file-icons",
+        "char": "\uE978"
+    },
+    "Grapher": {
+        "font": "file-icons",
+        "char": "\u1F4C9"
+    },
+    "Graphite": {
+        "font": "file-icons",
+        "char": "\uEA8A"
+    },
+    "GraphQL": {
+        "font": "file-icons",
+        "char": "\uE97C"
+    },
+    "Graphql-codegen": {
+        "font": "file-icons",
+        "char": "\uEBAE"
+    },
+    "GraphViz": {
+        "font": "file-icons",
+        "char": "\uE97D"
+    },
+    "Gravit Designer": {
+        "font": "file-icons",
+        "char": "\uEB02"
+    },
+    "Greenkeeper": {
+        "font": "file-icons",
+        "char": "\uEB0C"
+    },
+    "Gridsome": {
+        "font": "file-icons",
+        "char": "\uEAE7"
+    },
+    "Hack": {
+        "font": "file-icons",
+        "char": "\uE9CE"
+    },
+    "Haml": {
+        "font": "file-icons",
+        "char": "\uF15B"
+    },
+    "Harbour": {
+        "font": "file-icons",
+        "char": "\uE97B"
+    },
+    "HashiCorp": {
+        "font": "file-icons",
+        "char": "\uE97E"
+    },
+    "Haxe": {
+        "font": "file-icons",
+        "char": "\uE907"
+    },
+    "HaxeDevelop": {
+        "font": "file-icons",
+        "char": "\uEA3B"
+    },
+    "Helix": {
+        "font": "file-icons",
+        "char": "\u2695"
+    },
+    "Hewlett-Packard": {
+        "font": "file-icons",
+        "char": "\u33CB"
+    },
+    "HIE": {
+        "font": "file-icons",
+        "char": "\uEBAB"
+    },
+    "Hitachi": {
+        "font": "file-icons",
+        "char": "\uEB66"
+    },
+    "HJSON": {
+        "font": "file-icons",
+        "char": "\uEAC2"
+    },
+    "Homebrew": {
+        "font": "file-icons",
+        "char": "\u1F37A"
+    },
+    "Hop": {
+        "font": "file-icons",
+        "char": "\u1F998"
+    },
+    "Hoplon": {
+        "font": "file-icons",
+        "char": "\uEA4D"
+    },
+    "Houdini": {
+        "font": "file-icons",
+        "char": "\u1F300"
+    },
+    "HoundCI": {
+        "font": "file-icons",
+        "char": "\uEAAF"
+    },
+    "Hugo": {
+        "font": "file-icons",
+        "char": "\u24BD"
+    },
+    "Husky": {
+        "font": "file-icons",
+        "char": "\u1F436"
+    },
+    "Hy": {
+        "font": "file-icons",
+        "char": "\uE97F"
+    },
+    "Hygen": {
+        "font": "file-icons",
+        "char": "\u1F4C3"
+    },
+    "Hyper": {
+        "font": "file-icons",
+        "char": "\uEB37"
+    },
+    "IcoMoon": {
+        "font": "file-icons",
+        "char": "\uEAEA"
+    },
+    "ICU": {
+        "font": "file-icons",
+        "char": "\uEA23"
+    },
+    "IDL": {
+        "font": "file-icons",
+        "char": "\uE947"
+    },
+    "Idris": {
+        "font": "file-icons",
+        "char": "\uE983"
+    },
+    "IGOR Pro": {
+        "font": "file-icons",
+        "char": "\uE980"
+    },
+    "illumos": {
+        "font": "file-icons",
+        "char": "\uEAF4"
+    },
+    "Image": {
+        "font": "file-icons",
+        "char": "\uF012"
+    },
+    "Imba": {
+        "font": "file-icons",
+        "char": "\u26FF"
+    },
+    "Imba, Alt": {
+        "font": "file-icons",
+        "char": "\uEAE9"
+    },
+    "Imba, Old": {
+        "font": "file-icons",
+        "char": "\u1F4A0"
+    },
+    "InfluxData": {
+        "font": "file-icons",
+        "char": "\uEB1F"
+    },
+    "Inform 7": {
+        "font": "file-icons",
+        "char": "\uE984"
+    },
+    "Ink": {
+        "font": "file-icons",
+        "char": "\uEACE"
+    },
+    "Inkscape": {
+        "font": "file-icons",
+        "char": "\uEA8E"
+    },
+    "Inno Setup": {
+        "font": "file-icons",
+        "char": "\uE985"
+    },
+    "Intel": {
+        "font": "file-icons",
+        "char": "\uEB5A"
+    },
+    "Io": {
+        "font": "file-icons",
+        "char": "\uE981"
+    },
+    "Ioke": {
+        "font": "file-icons",
+        "char": "\uE982"
+    },
+    "Ionic Project": {
+        "font": "file-icons",
+        "char": "\uF14B"
+    },
+    "Isabelle": {
+        "font": "file-icons",
+        "char": "\uE945"
+    },
+    "Istanbul": {
+        "font": "file-icons",
+        "char": "\u1F54C"
+    },
+    "J": {
+        "font": "file-icons",
+        "char": "\uE937"
+    },
+    "Jade": {
+        "font": "file-icons",
+        "char": "\uE90D"
+    },
+    "Jake": {
+        "font": "file-icons",
+        "char": "\uE948"
+    },
+    "Janet": {
+        "font": "file-icons",
+        "char": "\uEB2A"
+    },
+    "Jasmine": {
+        "font": "file-icons",
+        "char": "\uEA3A"
+    },
+    "Jest": {
+        "font": "file-icons",
+        "char": "\uEA39"
+    },
+    "Jinja": {
+        "font": "file-icons",
+        "char": "\uE944"
+    },
+    "Jison": {
+        "font": "file-icons",
+        "char": "\uEA55"
+    },
+    "Jolie": {
+        "font": "file-icons",
+        "char": "\uEA75"
+    },
+    "jscpd": {
+        "font": "file-icons",
+        "char": "\uEB95"
+    },
+    "JSON-1": {
+        "font": "file-icons",
+        "char": "\uEABE"
+    },
+    "JSON-2": {
+        "font": "file-icons",
+        "char": "\uEABD"
+    },
+    "JSON-LD": {
+        "font": "file-icons",
+        "char": "\uE958"
+    },
+    "JSON-LD2": {
+        "font": "file-icons",
+        "char": "\uE959"
+    },
+    "JSON5": {
+        "font": "file-icons",
+        "char": "\u2478"
+    },
+    "Jsonnet": {
+        "font": "file-icons",
+        "char": "\uEB1E"
+    },
+    "JSX": {
+        "font": "file-icons",
+        "char": "\uF101"
+    },
+    "JSX, Alt": {
+        "font": "file-icons",
+        "char": "\uE9E6"
+    },
+    "JSX, Atom": {
+        "font": "file-icons",
+        "char": "\uF100"
+    },
+    "Julia": {
+        "font": "file-icons",
+        "char": "\u26EC"
+    },
+    "Junos": {
+        "font": "file-icons",
+        "char": "\uEA81"
+    },
+    "Jupyter": {
+        "font": "file-icons",
+        "char": "\uE987"
+    },
+    "Kaitai": {
+        "font": "file-icons",
+        "char": "\u30AB"
+    },
+    "Karma": {
+        "font": "file-icons",
+        "char": "\uE9CD"
+    },
+    "Keybase": {
+        "font": "file-icons",
+        "char": "\uEAF8"
+    },
+    "Keynote": {
+        "font": "file-icons",
+        "char": "\uE9E5"
+    },
+    "Khronos": {
+        "font": "file-icons",
+        "char": "\uE9F8"
+    },
+    "Kibo": {
+        "font": "file-icons",
+        "char": "\uEBA9"
+    },
+    "KiCad": {
+        "font": "file-icons",
+        "char": "\uEA4C"
+    },
+    "KitchenCI": {
+        "font": "file-icons",
+        "char": "\uEA38"
+    },
+    "Kivy": {
+        "font": "file-icons",
+        "char": "\uE901"
+    },
+    "KNIME": {
+        "font": "file-icons",
+        "char": "\uEB75"
+    },
+    "Knockout": {
+        "font": "file-icons",
+        "char": "\u004B"
+    },
+    "kOS": {
+        "font": "file-icons",
+        "char": "\u006B"
+    },
+    "Kotlin": {
+        "font": "file-icons",
+        "char": "\uE989"
+    },
+    "KRL": {
+        "font": "file-icons",
+        "char": "\uE988"
+    },
+    "Kubernetes": {
+        "font": "file-icons",
+        "char": "\u2388"
+    },
+    "Kusto": {
+        "font": "file-icons",
+        "char": "\uEB9A"
+    },
+    "Kusto, Alt": {
+        "font": "file-icons",
+        "char": "\uEB9B"
+    },
+    "Kx": {
+        "font": "file-icons",
+        "char": "\uEA9B"
+    },
+    "LabVIEW": {
+        "font": "file-icons",
+        "char": "\uE98A"
+    },
+    "Lark": {
+        "font": "file-icons",
+        "char": "\u1316B"
+    },
+    "Lasso": {
+        "font": "file-icons",
+        "char": "\uE98C"
+    },
+    "Latino": {
+        "font": "file-icons",
+        "char": "\u1F426"
+    },
+    "Leaflet": {
+        "font": "file-icons",
+        "char": "\uEA07"
+    },
+    "Lean": {
+        "font": "file-icons",
+        "char": "\u004C"
+    },
+    "Lefthook": {
+        "font": "file-icons",
+        "char": "\u1F44A"
+    },
+    "Lefthook, Alt": {
+        "font": "file-icons",
+        "char": "\uEB8B"
+    },
+    "Leiningen": {
+        "font": "file-icons",
+        "char": "\uF105"
+    },
+    "Lektor": {
+        "font": "file-icons",
+        "char": "\uEAB9"
+    },
+    "Lerna": {
+        "font": "file-icons",
+        "char": "\uEA37"
+    },
+    "Lex": {
+        "font": "file-icons",
+        "char": "\u101EF"
+    },
+    "Lex, Alt": {
+        "font": "file-icons",
+        "char": "\u1316A"
+    },
+    "LFE": {
+        "font": "file-icons",
+        "char": "\uE94C"
+    },
+    "LGTM": {
+        "font": "file-icons",
+        "char": "\u1F435"
+    },
+    "libuv": {
+        "font": "file-icons",
+        "char": "\uEA21"
+    },
+    "Lighthouse": {
+        "font": "file-icons",
+        "char": "\u26EF"
+    },
+    "LightWave": {
+        "font": "file-icons",
+        "char": "\uE9FB"
+    },
+    "LilyPond": {
+        "font": "file-icons",
+        "char": "\u1F4AE"
+    },
+    "Lime": {
+        "font": "file-icons",
+        "char": "\uEA36"
+    },
+    "LINQPad": {
+        "font": "file-icons",
+        "char": "\u1D6CC"
+    },
+    "Lisp": {
+        "font": "file-icons",
+        "char": "\uE908"
+    },
+    "LiveScript": {
+        "font": "file-icons",
+        "char": "\uE914"
+    },
+    "LLVM": {
+        "font": "file-icons",
+        "char": "\uE91D"
+    },
+    "Logtalk": {
+        "font": "file-icons",
+        "char": "\uE98D"
+    },
+    "LOLCODE": {
+        "font": "file-icons",
+        "char": "\u1F63A"
+    },
+    "LookML": {
+        "font": "file-icons",
+        "char": "\uE98E"
+    },
+    "LSL": {
+        "font": "file-icons",
+        "char": "\uE98B"
+    },
+    "Lua": {
+        "font": "file-icons",
+        "char": "\uE91B"
+    },
+    "Macaulay2": {
+        "font": "file-icons",
+        "char": "\u2644"
+    },
+    "MacVim": {
+        "font": "file-icons",
+        "char": "\uEB23"
+    },
+    "Magit": {
+        "font": "file-icons",
+        "char": "\uEB05"
+    },
+    "Mako": {
+        "font": "file-icons",
+        "char": "\uE98F"
+    },
+    "Manjaro": {
+        "font": "file-icons",
+        "char": "\uEB06"
+    },
+    "Manpage": {
+        "font": "file-icons",
+        "char": "\uE936"
+    },
+    "Mapbox": {
+        "font": "file-icons",
+        "char": "\uE941"
+    },
+    "MarkdownLint": {
+        "font": "file-icons",
+        "char": "\uF0C9"
+    },
+    "Marko": {
+        "font": "file-icons",
+        "char": "\uE920"
+    },
+    "Mathematica": {
+        "font": "file-icons",
+        "char": "\uE990"
+    },
+    "MathJax": {
+        "font": "file-icons",
+        "char": "\uEA06"
+    },
+    "MATLAB": {
+        "font": "file-icons",
+        "char": "\uE991"
+    },
+    "Matroska": {
+        "font": "file-icons",
+        "char": "\u2668"
+    },
+    "Max": {
+        "font": "file-icons",
+        "char": "\uE993"
+    },
+    "Maya": {
+        "font": "file-icons",
+        "char": "\uE9F6"
+    },
+    "MDX": {
+        "font": "file-icons",
+        "char": "\uEAB7"
+    },
+    "MediaWiki": {
+        "font": "file-icons",
+        "char": "\uE954"
+    },
+    "MELPA": {
+        "font": "file-icons",
+        "char": "\u33AB"
+    },
+    "Mercurial": {
+        "font": "file-icons",
+        "char": "\u263F"
+    },
+    "Mercury": {
+        "font": "file-icons",
+        "char": "\uE994"
+    },
+    "Mermaid": {
+        "font": "file-icons",
+        "char": "\uEB84"
+    },
+    "Meson": {
+        "font": "file-icons",
+        "char": "\uEAFE"
+    },
+    "Meson, Old": {
+        "font": "file-icons",
+        "char": "\uEA54"
+    },
+    "Metal": {
+        "font": "file-icons",
+        "char": "\u004D"
+    },
+    "MetaPost": {
+        "font": "file-icons",
+        "char": "\u1D5AC"
+    },
+    "Microsoft Access": {
+        "font": "file-icons",
+        "char": "\uE9EA"
+    },
+    "Microsoft Excel": {
+        "font": "file-icons",
+        "char": "\uE9EE"
+    },
+    "Microsoft InfoPath": {
+        "font": "file-icons",
+        "char": "\uEA35"
+    },
+    "Microsoft Lync": {
+        "font": "file-icons",
+        "char": "\uEAD9"
+    },
+    "Microsoft OneNote": {
+        "font": "file-icons",
+        "char": "\uE9EB"
+    },
+    "Microsoft Outlook": {
+        "font": "file-icons",
+        "char": "\uEADA"
+    },
+    "Microsoft PowerPoint": {
+        "font": "file-icons",
+        "char": "\uE9EC"
+    },
+    "Microsoft Project": {
+        "font": "file-icons",
+        "char": "\uEAE8"
+    },
+    "Microsoft Publisher": {
+        "font": "file-icons",
+        "char": "\uEADD"
+    },
+    "Microsoft Visio": {
+        "font": "file-icons",
+        "char": "\uEA83"
+    },
+    "Microsoft Word": {
+        "font": "file-icons",
+        "char": "\uE9ED"
+    },
+    "Minecraft": {
+        "font": "file-icons",
+        "char": "\uE9DC"
+    },
+    "MiniZinc": {
+        "font": "file-icons",
+        "char": "\uEA53"
+    },
+    "Mirah": {
+        "font": "file-icons",
+        "char": "\uE995"
+    },
+    "Miranda": {
+        "font": "file-icons",
+        "char": "\uEA52"
+    },
+    "mIRC": {
+        "font": "file-icons",
+        "char": "\uEB3A"
+    },
+    "MJML": {
+        "font": "file-icons",
+        "char": "\uEA6F"
+    },
+    "Mocha": {
+        "font": "file-icons",
+        "char": "\u26FE"
+    },
+    "Modelica": {
+        "font": "file-icons",
+        "char": "\uEAFF"
+    },
+    "ModernWeb": {
+        "font": "file-icons",
+        "char": "\uEB9F"
+    },
+    "Modo": {
+        "font": "file-icons",
+        "char": "\uF01F"
+    },
+    "Modula 2": {
+        "font": "file-icons",
+        "char": "\uE996"
+    },
+    "Modula-3": {
+        "font": "file-icons",
+        "char": "\u2778"
+    },
+    "Moho": {
+        "font": "file-icons",
+        "char": "\uEAEE"
+    },
+    "Moleculer": {
+        "font": "file-icons",
+        "char": "\uEB0E"
+    },
+    "Moment": {
+        "font": "file-icons",
+        "char": "\u1F558"
+    },
+    "Moment Timezone": {
+        "font": "file-icons",
+        "char": "\u1F30D"
+    },
+    "Monkey": {
+        "font": "file-icons",
+        "char": "\uE997"
+    },
+    "Mono": {
+        "font": "file-icons",
+        "char": "\u1F5FF"
+    },
+    "Monotone": {
+        "font": "file-icons",
+        "char": "\u1F400"
+    },
+    "Motorola": {
+        "font": "file-icons",
+        "char": "\u24C2"
+    },
+    "Moustache": {
+        "font": "file-icons",
+        "char": "\uE60F"
+    },
+    "Mruby": {
+        "font": "file-icons",
+        "char": "\uEA18"
+    },
+    "MS-DOS": {
+        "font": "file-icons",
+        "char": "\uEAFA"
+    },
+    "MuPAD": {
+        "font": "file-icons",
+        "char": "\uE9CA"
+    },
+    "Nano": {
+        "font": "file-icons",
+        "char": "\uEA76"
+    },
+    "Nanoc": {
+        "font": "file-icons",
+        "char": "\uEA51"
+    },
+    "NAnt": {
+        "font": "file-icons",
+        "char": "\uE9E1"
+    },
+    "NASM": {
+        "font": "file-icons",
+        "char": "\uEA72"
+    },
+    "NDepend": {
+        "font": "file-icons",
+        "char": "\uEAB4"
+    },
+    "Neko": {
+        "font": "file-icons",
+        "char": "\uEA05"
+    },
+    "Nemerle": {
+        "font": "file-icons",
+        "char": "\u1F985"
+    },
+    "Neo4J": {
+        "font": "file-icons",
+        "char": "\uEAB3"
+    },
+    "NEON": {
+        "font": "file-icons",
+        "char": "\uEB8E"
+    },
+    "Nessus": {
+        "font": "file-icons",
+        "char": "\u23E3"
+    },
+    "NestJS": {
+        "font": "file-icons",
+        "char": "\uEAC9"
+    },
+    "Netlify": {
+        "font": "file-icons",
+        "char": "\uEABF"
+    },
+    "NetLinx": {
+        "font": "file-icons",
+        "char": "\uE99B"
+    },
+    "NetLogo": {
+        "font": "file-icons",
+        "char": "\uE99C"
+    },
+    "New Relic": {
+        "font": "file-icons",
+        "char": "\uE9D7"
+    },
+    "Nextflow": {
+        "font": "file-icons",
+        "char": "\uEAA5"
+    },
+    "NextJS": {
+        "font": "file-icons",
+        "char": "\u24C3"
+    },
+    "NgRx": {
+        "font": "file-icons",
+        "char": "\uEBB2"
+    },
+    "Nib": {
+        "font": "file-icons",
+        "char": "\u2712"
+    },
+    "Nickle": {
+        "font": "file-icons",
+        "char": "\u00A2"
+    },
+    "Nightwatch": {
+        "font": "file-icons",
+        "char": "\uEB08"
+    },
+    "Nimble": {
+        "font": "file-icons",
+        "char": "\uEB85"
+    },
+    "Nimrod": {
+        "font": "file-icons",
+        "char": "\uE998"
+    },
+    "Nintendo 64": {
+        "font": "file-icons",
+        "char": "\u006E"
+    },
+    "Nit": {
+        "font": "file-icons",
+        "char": "\uE999"
+    },
+    "Nix": {
+        "font": "file-icons",
+        "char": "\uE99A"
+    },
+    "Nmap": {
+        "font": "file-icons",
+        "char": "\uE94D"
+    },
+    "Nodemon": {
+        "font": "file-icons",
+        "char": "\uEA26"
+    },
+    "Nokogiri": {
+        "font": "file-icons",
+        "char": "\u92F8"
+    },
+    "Nomad": {
+        "font": "file-icons",
+        "char": "\uEA96"
+    },
+    "Noon": {
+        "font": "file-icons",
+        "char": "\uEB33"
+    },
+    "Normalize": {
+        "font": "file-icons",
+        "char": "\uEA04"
+    },
+    "NPM, Old": {
+        "font": "file-icons",
+        "char": "\uF17B"
+    },
+    "NSIS": {
+        "font": "file-icons",
+        "char": "\uEA1E"
+    },
+    "NSIS, Old": {
+        "font": "file-icons",
+        "char": "\uE992"
+    },
+    "NSRI": {
+        "font": "file-icons",
+        "char": "\uEB2F"
+    },
+    "NSRI, Alt": {
+        "font": "file-icons",
+        "char": "\uEB2B"
+    },
+    "Nuclide": {
+        "font": "file-icons",
+        "char": "\uEA34"
+    },
+    "NuGet": {
+        "font": "file-icons",
+        "char": "\uE9D9"
+    },
+    "NumPy": {
+        "font": "file-icons",
+        "char": "\uEBA8"
+    },
+    "NumPy, Old": {
+        "font": "file-icons",
+        "char": "\uE99D"
+    },
+    "Nunjucks": {
+        "font": "file-icons",
+        "char": "\uE953"
+    },
+    "Nuxt": {
+        "font": "file-icons",
+        "char": "\uEACA"
+    },
+    "NVIDIA": {
+        "font": "file-icons",
+        "char": "\uE95D"
+    },
+    "NWScript": {
+        "font": "file-icons",
+        "char": "\u23FF"
+    },
+    "Nx": {
+        "font": "file-icons",
+        "char": "\uEB9C"
+    },
+    "NXC": {
+        "font": "file-icons",
+        "char": "\uEA6B"
+    },
+    "Oberon": {
+        "font": "file-icons",
+        "char": "\uEB3F"
+    },
+    "Objective-J": {
+        "font": "file-icons",
+        "char": "\uE99E"
+    },
+    "OCaml": {
+        "font": "file-icons",
+        "char": "\uE91A"
+    },
+    "Octave": {
+        "font": "file-icons",
+        "char": "\uEA33"
+    },
+    "Odin": {
+        "font": "file-icons",
+        "char": "\uEB36"
+    },
+    "Ogone": {
+        "font": "file-icons",
+        "char": "\uEBAA"
+    },
+    "OmniGraffle": {
+        "font": "file-icons",
+        "char": "\uEBAF"
+    },
+    "OOC": {
+        "font": "file-icons",
+        "char": "\uE9CB"
+    },
+    "Opa": {
+        "font": "file-icons",
+        "char": "\u2601"
+    },
+    "Open Policy Agent": {
+        "font": "file-icons",
+        "char": "\uEB39"
+    },
+    "OpenAPI": {
+        "font": "file-icons",
+        "char": "\uEB0A"
+    },
+    "OpenBSD": {
+        "font": "file-icons",
+        "char": "\u1F421"
+    },
+    "OpenBSD, Alt": {
+        "font": "file-icons",
+        "char": "\u1F420"
+    },
+    "OpenCL": {
+        "font": "file-icons",
+        "char": "\uE99F"
+    },
+    "OpenCV": {
+        "font": "file-icons",
+        "char": "\uEA8D"
+    },
+    "OpenEXR": {
+        "font": "file-icons",
+        "char": "\u1F127"
+    },
+    "OpenGL": {
+        "font": "file-icons",
+        "char": "\uEA7A"
+    },
+    "OpenIndiana": {
+        "font": "file-icons",
+        "char": "\u01A3"
+    },
+    "OpenOffice": {
+        "font": "file-icons",
+        "char": "\uE9E4"
+    },
+    "OpensCAD": {
+        "font": "file-icons",
+        "char": "\uE911"
+    },
+    "OpenSolaris": {
+        "font": "file-icons",
+        "char": "\uEAF5"
+    },
+    "OpenStack": {
+        "font": "file-icons",
+        "char": "\uEB6F"
+    },
+    "OpenVMS": {
+        "font": "file-icons",
+        "char": "\uEAC6"
+    },
+    "OpenVPN": {
+        "font": "file-icons",
+        "char": "\uEAF3"
+    },
+    "OpenZFS": {
+        "font": "file-icons",
+        "char": "\u1D419"
+    },
+    "Org-mode": {
+        "font": "file-icons",
+        "char": "\uE917"
+    },
+    "OS2": {
+        "font": "file-icons",
+        "char": "\uEAF6"
+    },
+    "OWL": {
+        "font": "file-icons",
+        "char": "\uE957"
+    },
+    "Ox": {
+        "font": "file-icons",
+        "char": "\uE9A1"
+    },
+    "Oxygene": {
+        "font": "file-icons",
+        "char": "\uE9BF"
+    },
+    "Oz": {
+        "font": "file-icons",
+        "char": "\uE9BE"
+    },
+    "P4": {
+        "font": "file-icons",
+        "char": "\uEA50"
+    },
+    "Pan": {
+        "font": "file-icons",
+        "char": "\uE9BD"
+    },
+    "Papyrus": {
+        "font": "file-icons",
+        "char": "\uE9BC"
+    },
+    "Parrot": {
+        "font": "file-icons",
+        "char": "\uE9BB"
+    },
+    "Pascal": {
+        "font": "file-icons",
+        "char": "\uE92A"
+    },
+    "Patch": {
+        "font": "file-icons",
+        "char": "\uE961"
+    },
+    "Patreon": {
+        "font": "file-icons",
+        "char": "\uEB42"
+    },
+    "PAWN": {
+        "font": "file-icons",
+        "char": "\u265F"
+    },
+    "PCD": {
+        "font": "file-icons",
+        "char": "\u26C5"
+    },
+    "PegJS": {
+        "font": "file-icons",
+        "char": "\uEA74"
+    },
+    "Perl6": {
+        "font": "file-icons",
+        "char": "\uE96C"
+    },
+    "Phalcon": {
+        "font": "file-icons",
+        "char": "\uE94A"
+    },
+    "Phoenix": {
+        "font": "file-icons",
+        "char": "\uEA5F"
+    },
+    "PHPUnit": {
+        "font": "file-icons",
+        "char": "\uEA32"
+    },
+    "PhraseApp": {
+        "font": "file-icons",
+        "char": "\uEADB"
+    },
+    "Pickle": {
+        "font": "file-icons",
+        "char": "\uE9C4"
+    },
+    "PICO-8": {
+        "font": "file-icons",
+        "char": "\uEABC"
+    },
+    "PicoLisp": {
+        "font": "file-icons",
+        "char": "\uEB25"
+    },
+    "Pike": {
+        "font": "file-icons",
+        "char": "\uE9B9"
+    },
+    "PineScript": {
+        "font": "file-icons",
+        "char": "\uEB30"
+    },
+    "Pipenv": {
+        "font": "file-icons",
+        "char": "\u1F381"
+    },
+    "pkgsrc": {
+        "font": "file-icons",
+        "char": "\uEAF9"
+    },
+    "PlatformIO": {
+        "font": "file-icons",
+        "char": "\uEA2C"
+    },
+    "PM2": {
+        "font": "file-icons",
+        "char": "\u2630"
+    },
+    "PNPM": {
+        "font": "file-icons",
+        "char": "\uEB86"
+    },
+    "Pod": {
+        "font": "file-icons",
+        "char": "\uEA84"
+    },
+    "PogoScript": {
+        "font": "file-icons",
+        "char": "\uE9B8"
+    },
+    "PointWise": {
+        "font": "file-icons",
+        "char": "\uE977"
+    },
+    "Polymer": {
+        "font": "file-icons",
+        "char": "\uEA2B"
+    },
+    "Pony": {
+        "font": "file-icons",
+        "char": "\uE9B7"
+    },
+    "PostCSS": {
+        "font": "file-icons",
+        "char": "\uE910"
+    },
+    "PostScript": {
+        "font": "file-icons",
+        "char": "\uE955"
+    },
+    "POV-Ray": {
+        "font": "file-icons",
+        "char": "\u0050"
+    },
+    "PowerBuilder": {
+        "font": "file-icons",
+        "char": "\uEA14"
+    },
+    "PowerPC": {
+        "font": "file-icons",
+        "char": "\uEB58"
+    },
+    "PowerShell": {
+        "font": "file-icons",
+        "char": "\uE9DA"
+    },
+    "Precision": {
+        "font": "file-icons",
+        "char": "\u2295"
+    },
+    "Precommit": {
+        "font": "file-icons",
+        "char": "\uEAC1"
+    },
+    "Prettier": {
+        "font": "file-icons",
+        "char": "\uEAA1"
+    },
+    "Prisma": {
+        "font": "file-icons",
+        "char": "\uEAC5"
+    },
+    "Processing": {
+        "font": "file-icons",
+        "char": "\uE9A0"
+    },
+    "Progress": {
+        "font": "file-icons",
+        "char": "\uEADC"
+    },
+    "Progress, Old": {
+        "font": "file-icons",
+        "char": "\uE9C0"
+    },
+    "Propeller": {
+        "font": "file-icons",
+        "char": "\uE9B5"
+    },
+    "PROS": {
+        "font": "file-icons",
+        "char": "\uEAAD"
+    },
+    "Proselint": {
+        "font": "file-icons",
+        "char": "\uEA6D"
+    },
+    "Protractor": {
+        "font": "file-icons",
+        "char": "\uE9DE"
+    },
+    "Pug": {
+        "font": "file-icons",
+        "char": "\uEA13"
+    },
+    "Pug, Alt": {
+        "font": "file-icons",
+        "char": "\uE9D0"
+    },
+    "PullApprove": {
+        "font": "file-icons",
+        "char": "\u293E"
+    },
+    "Puppet": {
+        "font": "file-icons",
+        "char": "\uF0C3"
+    },
+    "Pure": {
+        "font": "file-icons",
+        "char": "\u1F4A7"
+    },
+    "PureBasic": {
+        "font": "file-icons",
+        "char": "\u01B5"
+    },
+    "PureScript": {
+        "font": "file-icons",
+        "char": "\uE9B2"
+    },
+    "PyPi": {
+        "font": "file-icons",
+        "char": "\uEA94"
+    },
+    "Pyret": {
+        "font": "file-icons",
+        "char": "\u2620"
+    },
+    "pytest": {
+        "font": "file-icons",
+        "char": "\uEBA6"
+    },
+    "PyUp": {
+        "font": "file-icons",
+        "char": "\uEB26"
+    },
+    "Q#": {
+        "font": "file-icons",
+        "char": "\uEB91"
+    },
+    "Qiskit": {
+        "font": "file-icons",
+        "char": "\uEB81"
+    },
+    "QlikView": {
+        "font": "file-icons",
+        "char": "\u1F50D"
+    },
+    "QT": {
+        "font": "file-icons",
+        "char": "\uEB00"
+    },
+    "Quasar": {
+        "font": "file-icons",
+        "char": "\uEACC"
+    },
+    "R": {
+        "font": "file-icons",
+        "char": "\uE905"
+    },
+    "R database": {
+        "font": "file-icons",
+        "char": "\uEB49"
+    },
+    "Racket": {
+        "font": "file-icons",
+        "char": "\uE9B1"
+    },
+    "RAML": {
+        "font": "file-icons",
+        "char": "\uE913"
+    },
+    "Rascal": {
+        "font": "file-icons",
+        "char": "\uEA24"
+    },
+    "Razzle": {
+        "font": "file-icons",
+        "char": "\u0052"
+    },
+    "RDoc": {
+        "font": "file-icons",
+        "char": "\uE9B0"
+    },
+    "ReactOS": {
+        "font": "file-icons",
+        "char": "\uEAF7"
+    },
+    "ReadTheDocs": {
+        "font": "file-icons",
+        "char": "\u2398"
+    },
+    "REALbasic": {
+        "font": "file-icons",
+        "char": "\uE9AF"
+    },
+    "Reason": {
+        "font": "file-icons",
+        "char": "\uEA1D"
+    },
+    "Reason Studios": {
+        "font": "file-icons",
+        "char": "\uEB45"
+    },
+    "Reason Studios, Alt": {
+        "font": "file-icons",
+        "char": "\uEB44"
+    },
+    "Rebol": {
+        "font": "file-icons",
+        "char": "\uE9AE"
+    },
+    "Red": {
+        "font": "file-icons",
+        "char": "\uEAEC"
+    },
+    "Red, Old": {
+        "font": "file-icons",
+        "char": "\uE9AD"
+    },
+    "Redux": {
+        "font": "file-icons",
+        "char": "\uEA30"
+    },
+    "Reek": {
+        "font": "file-icons",
+        "char": "\uEAA0"
+    },
+    "RegEx": {
+        "font": "file-icons",
+        "char": "\u002A"
+    },
+    "Remark": {
+        "font": "file-icons",
+        "char": "\uEB1D"
+    },
+    "Renovate": {
+        "font": "file-icons",
+        "char": "\uEB2D"
+    },
+    "ReScript": {
+        "font": "file-icons",
+        "char": "\uEBA7"
+    },
+    "restQL": {
+        "font": "file-icons",
+        "char": "\uEBB0"
+    },
+    "reStructuredText": {
+        "font": "file-icons",
+        "char": "\uE9CC"
+    },
+    "Rexx": {
+        "font": "file-icons",
+        "char": "\uEA16"
+    },
+    "Rhino3D": {
+        "font": "file-icons",
+        "char": "\uEA4A"
+    },
+    "Ring": {
+        "font": "file-icons",
+        "char": "\u1F48D"
+    },
+    "Riot": {
+        "font": "file-icons",
+        "char": "\uEB2E"
+    },
+    "Riot, Old": {
+        "font": "file-icons",
+        "char": "\uE919"
+    },
+    "RISC-V": {
+        "font": "file-icons",
+        "char": "\uEB5D"
+    },
+    "Rmarkdown": {
+        "font": "file-icons",
+        "char": "\u211B"
+    },
+    "Robot": {
+        "font": "file-icons",
+        "char": "\uEB0D"
+    },
+    "Robot, Old": {
+        "font": "file-icons",
+        "char": "\uE9AC"
+    },
+    "Robots": {
+        "font": "file-icons",
+        "char": "\u1F916"
+    },
+    "Rollup": {
+        "font": "file-icons",
+        "char": "\uEA20"
+    },
+    "Rollup, Old": {
+        "font": "file-icons",
+        "char": "\uE9FD"
+    },
+    "RSpec": {
+        "font": "file-icons",
+        "char": "\uEA31"
+    },
+    "RStudio": {
+        "font": "file-icons",
+        "char": "\u24C7"
+    },
+    "rsync": {
+        "font": "file-icons",
+        "char": "\uEB9E"
+    },
+    "Rubocop": {
+        "font": "file-icons",
+        "char": "\uEADE"
+    },
+    "RubyGems": {
+        "font": "file-icons",
+        "char": "\u1F48E"
+    },
+    "SAC": {
+        "font": "file-icons",
+        "char": "\u203C"
+    },
+    "Sage": {
+        "font": "file-icons",
+        "char": "\uE9AB"
+    },
+    "Sails": {
+        "font": "file-icons",
+        "char": "\uEB87"
+    },
+    "SaltStack": {
+        "font": "file-icons",
+        "char": "\uE915"
+    },
+    "San": {
+        "font": "file-icons",
+        "char": "\uEAE6"
+    },
+    "Sandbox": {
+        "font": "file-icons",
+        "char": "\uEBB1"
+    },
+    "SAS": {
+        "font": "file-icons",
+        "char": "\uE95A"
+    },
+    "SBT": {
+        "font": "file-icons",
+        "char": "\uE9D2"
+    },
+    "Scheme": {
+        "font": "file-icons",
+        "char": "\u03BB"
+    },
+    "Scilab": {
+        "font": "file-icons",
+        "char": "\uE9A9"
+    },
+    "Scilla": {
+        "font": "file-icons",
+        "char": "\uEAE2"
+    },
+    "Scratch": {
+        "font": "file-icons",
+        "char": "\u00A7"
+    },
+    "Scrutinizer": {
+        "font": "file-icons",
+        "char": "\uE9D4"
+    },
+    "Self": {
+        "font": "file-icons",
+        "char": "\uE9A8"
+    },
+    "Semantic Release": {
+        "font": "file-icons",
+        "char": "\u1F7CD"
+    },
+    "Sentry": {
+        "font": "file-icons",
+        "char": "\uEB1C"
+    },
+    "Sequelize": {
+        "font": "file-icons",
+        "char": "\uEA2F"
+    },
+    "Serverless": {
+        "font": "file-icons",
+        "char": "\uEAB8"
+    },
+    "Service Fabric": {
+        "font": "file-icons",
+        "char": "\uE9DB"
+    },
+    "Shadow CLJS": {
+        "font": "file-icons",
+        "char": "\uEB88"
+    },
+    "Shen": {
+        "font": "file-icons",
+        "char": "\uE9A7"
+    },
+    "Shipit": {
+        "font": "file-icons",
+        "char": "\u26F5"
+    },
+    "Shippable": {
+        "font": "file-icons",
+        "char": "\uEA2D"
+    },
+    "Shopify": {
+        "font": "file-icons",
+        "char": "\uE9CF"
+    },
+    "Shuriken": {
+        "font": "file-icons",
+        "char": "\u272B"
+    },
+    "Sigils": {
+        "font": "file-icons",
+        "char": "\u1F764"
+    },
+    "SiliconGraphics": {
+        "font": "file-icons",
+        "char": "\u2318"
+    },
+    "SilverStripe": {
+        "font": "file-icons",
+        "char": "\uE800"
+    },
+    "Sinatra": {
+        "font": "file-icons",
+        "char": "\uEA03"
+    },
+    "Sketch": {
+        "font": "file-icons",
+        "char": "\uE927"
+    },
+    "SketchUp LayOut": {
+        "font": "file-icons",
+        "char": "\uEA7C"
+    },
+    "SketchUp Make": {
+        "font": "file-icons",
+        "char": "\uEA7E"
+    },
+    "SketchUp Style Builder": {
+        "font": "file-icons",
+        "char": "\uEA7D"
+    },
+    "Slash": {
+        "font": "file-icons",
+        "char": "\uE9A6"
+    },
+    "SmartOS": {
+        "font": "file-icons",
+        "char": "\uEAFC"
+    },
+    "SmartOS, Alt": {
+        "font": "file-icons",
+        "char": "\uEAFB"
+    },
+    "Snapcraft": {
+        "font": "file-icons",
+        "char": "\uEB09"
+    },
+    "Snort": {
+        "font": "file-icons",
+        "char": "\u1F43D"
+    },
+    "Snowpack": {
+        "font": "file-icons",
+        "char": "\u1F3D4"
+    },
+    "Snyk": {
+        "font": "file-icons",
+        "char": "\uEA1C"
+    },
+    "Solidarity": {
+        "font": "file-icons",
+        "char": "\u1D5E6"
+    },
+    "Solidity": {
+        "font": "file-icons",
+        "char": "\uEA86"
+    },
+    "Sophia": {
+        "font": "file-icons",
+        "char": "\uEB72"
+    },
+    "Sorbet": {
+        "font": "file-icons",
+        "char": "\u1F366"
+    },
+    "Source": {
+        "font": "file-icons",
+        "char": "\uEB82"
+    },
+    "Spacemacs": {
+        "font": "file-icons",
+        "char": "\uEAA4"
+    },
+    "Spacengine": {
+        "font": "file-icons",
+        "char": "\u29CF"
+    },
+    "SPARC": {
+        "font": "file-icons",
+        "char": "\uEB57"
+    },
+    "Spray": {
+        "font": "file-icons",
+        "char": "\uEA02"
+    },
+    "SQF": {
+        "font": "file-icons",
+        "char": "\uE9A5"
+    },
+    "SQLite": {
+        "font": "file-icons",
+        "char": "\uE9DD"
+    },
+    "Squarespace": {
+        "font": "file-icons",
+        "char": "\uEA5E"
+    },
+    "Stan": {
+        "font": "file-icons",
+        "char": "\uE9A4"
+    },
+    "Stata": {
+        "font": "file-icons",
+        "char": "\uE9A3"
+    },
+    "StdlibJS": {
+        "font": "file-icons",
+        "char": "\uEB70"
+    },
+    "Stencil": {
+        "font": "file-icons",
+        "char": "\uEA95"
+    },
+    "Stitches": {
+        "font": "file-icons",
+        "char": "\uEBA0"
+    },
+    "Storybook": {
+        "font": "file-icons",
+        "char": "\uEADF"
+    },
+    "Storyist": {
+        "font": "file-icons",
+        "char": "\uE9EF"
+    },
+    "Strings": {
+        "font": "file-icons",
+        "char": "\uE9E0"
+    },
+    "Stylable": {
+        "font": "file-icons",
+        "char": "\uEAE0"
+    },
+    "StyledComponents": {
+        "font": "file-icons",
+        "char": "\u1F485"
+    },
+    "Stylelint": {
+        "font": "file-icons",
+        "char": "\uE93D"
+    },
+    "Stylish Haskell": {
+        "font": "file-icons",
+        "char": "\uEB3D"
+    },
+    "Stylus, Full": {
+        "font": "file-icons",
+        "char": "\uE9F7"
+    },
+    "Stylus, Orb": {
+        "font": "file-icons",
+        "char": "\u0053"
+    },
+    "SuperCollider": {
+        "font": "file-icons",
+        "char": "\uE9A2"
+    },
+    "Svelte": {
+        "font": "file-icons",
+        "char": "\u33DC"
+    },
+    "SVN": {
+        "font": "file-icons",
+        "char": "\uEA17"
+    },
+    "Swagger": {
+        "font": "file-icons",
+        "char": "\uEA29"
+    },
+    "SystemVerilog": {
+        "font": "file-icons",
+        "char": "\uE9C3"
+    },
+    "Tag": {
+        "font": "file-icons",
+        "char": "\uF015"
+    },
+    "Tailwind": {
+        "font": "file-icons",
+        "char": "\u301C"
+    },
+    "Tcl": {
+        "font": "file-icons",
+        "char": "\uE956"
+    },
+    "Telegram": {
+        "font": "file-icons",
+        "char": "\u2708"
+    },
+    "Template Toolkit": {
+        "font": "file-icons",
+        "char": "\u0054"
+    },
+    "TempleOS": {
+        "font": "file-icons",
+        "char": "\u2696"
+    },
+    "Tern": {
+        "font": "file-icons",
+        "char": "\u1F54A"
+    },
+    "Terraform": {
+        "font": "file-icons",
+        "char": "\uE916"
+    },
+    "Terser": {
+        "font": "file-icons",
+        "char": "\u272C"
+    },
+    "Test, CoffeeScript": {
+        "font": "file-icons",
+        "char": "\uEA62"
+    },
+    "Test, Directory": {
+        "font": "file-icons",
+        "char": "\uEA60"
+    },
+    "Test, Generic": {
+        "font": "file-icons",
+        "char": "\uEA63"
+    },
+    "Test, Go": {
+        "font": "file-icons",
+        "char": "\uEB0F"
+    },
+    "Test, Haskell": {
+        "font": "file-icons",
+        "char": "\uEB10"
+    },
+    "Test, JS": {
+        "font": "file-icons",
+        "char": "\uEA64"
+    },
+    "Test, Perl": {
+        "font": "file-icons",
+        "char": "\uEA65"
+    },
+    "Test, Python": {
+        "font": "file-icons",
+        "char": "\uEA66"
+    },
+    "Test, React": {
+        "font": "file-icons",
+        "char": "\uEA67"
+    },
+    "Test, Ruby": {
+        "font": "file-icons",
+        "char": "\uEA68"
+    },
+    "Test, Rust": {
+        "font": "file-icons",
+        "char": "\uEB11"
+    },
+    "Test, TypeScript": {
+        "font": "file-icons",
+        "char": "\uEA69"
+    },
+    "TestCafe": {
+        "font": "file-icons",
+        "char": "\u2714"
+    },
+    "Tex": {
+        "font": "file-icons",
+        "char": "\uE600"
+    },
+    "Textile": {
+        "font": "file-icons",
+        "char": "\u0074"
+    },
+    "TextMate": {
+        "font": "file-icons",
+        "char": "\u2122"
+    },
+    "TFS": {
+        "font": "file-icons",
+        "char": "\uEAE1"
+    },
+    "Thor": {
+        "font": "file-icons",
+        "char": "\uE9D8"
+    },
+    "Tilt": {
+        "font": "file-icons",
+        "char": "\uEB8A"
+    },
+    "TinyMCE": {
+        "font": "file-icons",
+        "char": "\uEA01"
+    },
+    "Tipe": {
+        "font": "file-icons",
+        "char": "\uEAA9"
+    },
+    "TLA+": {
+        "font": "file-icons",
+        "char": "\uEAB2"
+    },
+    "tmux": {
+        "font": "file-icons",
+        "char": "\uEA8C"
+    },
+    "TOML": {
+        "font": "file-icons",
+        "char": "\u1F143"
+    },
+    "TortoiseSVN": {
+        "font": "file-icons",
+        "char": "\uEA93"
+    },
+    "TOTVS": {
+        "font": "file-icons",
+        "char": "\uEB34"
+    },
+    "Truffle": {
+        "font": "file-icons",
+        "char": "\uEB3B"
+    },
+    "TSX": {
+        "font": "file-icons",
+        "char": "\uE9D1"
+    },
+    "TSX, Alt": {
+        "font": "file-icons",
+        "char": "\uE9E7"
+    },
+    "TTCN-3": {
+        "font": "file-icons",
+        "char": "\u2476"
+    },
+    "Turing": {
+        "font": "file-icons",
+        "char": "\uE9B6"
+    },
+    "Twig": {
+        "font": "file-icons",
+        "char": "\u2E19"
+    },
+    "Twine": {
+        "font": "file-icons",
+        "char": "\uEA5D"
+    },
+    "TXL": {
+        "font": "file-icons",
+        "char": "\uE9C1"
+    },
+    "TypeDoc": {
+        "font": "file-icons",
+        "char": "\uE9FE"
+    },
+    "TypeScript": {
+        "font": "file-icons",
+        "char": "\uE912"
+    },
+    "TypeScript, Alt": {
+        "font": "file-icons",
+        "char": "\u02A6"
+    },
+    "Typings": {
+        "font": "file-icons",
+        "char": "\uE9DF"
+    },
+    "UFO": {
+        "font": "file-icons",
+        "char": "\u1F144"
+    },
+    "Unibeautify": {
+        "font": "file-icons",
+        "char": "\uEAC4"
+    },
+    "Unicode": {
+        "font": "file-icons",
+        "char": "\uEB6E"
+    },
+    "UNO": {
+        "font": "file-icons",
+        "char": "\uE9B3"
+    },
+    "UnrealScript": {
+        "font": "file-icons",
+        "char": "\u0075"
+    },
+    "UrWeb": {
+        "font": "file-icons",
+        "char": "\uE9BA"
+    },
+    "V": {
+        "font": "file-icons",
+        "char": "\u0076"
+    },
+    "V-Ray": {
+        "font": "file-icons",
+        "char": "\u24CB"
+    },
+    "V8": {
+        "font": "file-icons",
+        "char": "\uEA1F"
+    },
+    "V8, Turbofan": {
+        "font": "file-icons",
+        "char": "\uEAAC"
+    },
+    "Vagrant": {
+        "font": "file-icons",
+        "char": "\u0056"
+    },
+    "Vala": {
+        "font": "file-icons",
+        "char": "\u1D4B1"
+    },
+    "VAX": {
+        "font": "file-icons",
+        "char": "\uEB5C"
+    },
+    "VCL": {
+        "font": "file-icons",
+        "char": "\uE9B4"
+    },
+    "Velocity": {
+        "font": "file-icons",
+        "char": "\u2B94"
+    },
+    "Verilog": {
+        "font": "file-icons",
+        "char": "\uE949"
+    },
+    "VertexShader": {
+        "font": "file-icons",
+        "char": "\uEA79"
+    },
+    "VHDL": {
+        "font": "file-icons",
+        "char": "\uE9AA"
+    },
+    "Video": {
+        "font": "file-icons",
+        "char": "\uF057"
+    },
+    "VirtualBox": {
+        "font": "file-icons",
+        "char": "\uEA3E"
+    },
+    "VirtualBox, Alt": {
+        "font": "file-icons",
+        "char": "\uEA2E"
+    },
+    "Vite": {
+        "font": "file-icons",
+        "char": "\u2607"
+    },
+    "VMware": {
+        "font": "file-icons",
+        "char": "\uEA49"
+    },
+    "VSCode": {
+        "font": "file-icons",
+        "char": "\uEB22"
+    },
+    "VSTS": {
+        "font": "file-icons",
+        "char": "\uEAC0"
+    },
+    "Vue": {
+        "font": "file-icons",
+        "char": "\uE906"
+    },
+    "Vyper": {
+        "font": "file-icons",
+        "char": "\uEB31"
+    },
+    "Wallaby": {
+        "font": "file-icons",
+        "char": "\u231F"
+    },
+    "Walt": {
+        "font": "file-icons",
+        "char": "\uEABA"
+    },
+    "Warcraft III": {
+        "font": "file-icons",
+        "char": "\u2162"
+    },
+    "WASI": {
+        "font": "file-icons",
+        "char": "\uEB40"
+    },
+    "Watchman": {
+        "font": "file-icons",
+        "char": "\uEA4F"
+    },
+    "WDL": {
+        "font": "file-icons",
+        "char": "\uEAB1"
+    },
+    "WebAssembly": {
+        "font": "file-icons",
+        "char": "\uEA70"
+    },
+    "WebGL": {
+        "font": "file-icons",
+        "char": "\uEA7B"
+    },
+    "Webhint": {
+        "font": "file-icons",
+        "char": "\uEB35"
+    },
+    "Webpack": {
+        "font": "file-icons",
+        "char": "\uEA61"
+    },
+    "Webpack, Old": {
+        "font": "file-icons",
+        "char": "\uE91E"
+    },
+    "WebVTT": {
+        "font": "file-icons",
+        "char": "\uEB24"
+    },
+    "Wenyan": {
+        "font": "file-icons",
+        "char": "\u8A00"
+    },
+    "Wercker": {
+        "font": "file-icons",
+        "char": "\uEA19"
+    },
+    "Wget": {
+        "font": "file-icons",
+        "char": "\uEB38"
+    },
+    "Wine": {
+        "font": "file-icons",
+        "char": "\u1F377"
+    },
+    "WinUI": {
+        "font": "file-icons",
+        "char": "\uEBB7"
+    },
+    "WiX": {
+        "font": "file-icons",
+        "char": "\uEAB0"
+    },
+    "Wolfram": {
+        "font": "file-icons",
+        "char": "\u1F43A"
+    },
+    "Workbox": {
+        "font": "file-icons",
+        "char": "\uEAA8"
+    },
+    "Wurst": {
+        "font": "file-icons",
+        "char": "\u1F32D"
+    },
+    "X10": {
+        "font": "file-icons",
+        "char": "\u2169"
+    },
+    "Xamarin": {
+        "font": "file-icons",
+        "char": "\uEA77"
+    },
+    "xmake": {
+        "font": "file-icons",
+        "char": "\uEB94"
+    },
+    "XMOS": {
+        "font": "file-icons",
+        "char": "\u0058"
+    },
+    "XPages": {
+        "font": "file-icons",
+        "char": "\uE9C5"
+    },
+    "Xtend": {
+        "font": "file-icons",
+        "char": "\uE9C6"
+    },
+    "Xubuntu": {
+        "font": "file-icons",
+        "char": "\uEB04"
+    },
+    "YAML": {
+        "font": "file-icons",
+        "char": "\u0079"
+    },
+    "YAML, Alt 1": {
+        "font": "file-icons",
+        "char": "\u0059"
+    },
+    "YAML, Alt 2": {
+        "font": "file-icons",
+        "char": "\uEA9E"
+    },
+    "YAML, Alt 3": {
+        "font": "file-icons",
+        "char": "\uEA9D"
+    },
+    "YAML, Alt 4": {
+        "font": "file-icons",
+        "char": "\uEA9C"
+    },
+    "YAMLLint": {
+        "font": "file-icons",
+        "char": "\uEB9D"
+    },
+    "Yandex": {
+        "font": "file-icons",
+        "char": "\u042F"
+    },
+    "YANG": {
+        "font": "file-icons",
+        "char": "\u262F"
+    },
+    "YARA": {
+        "font": "file-icons",
+        "char": "\uEA9F"
+    },
+    "Yarn": {
+        "font": "file-icons",
+        "char": "\uEA1A"
+    },
+    "Yasm": {
+        "font": "file-icons",
+        "char": "\uEA73"
+    },
+    "Yorick": {
+        "font": "file-icons",
+        "char": "\u1F480"
+    },
+    "YUI": {
+        "font": "file-icons",
+        "char": "\uEA00"
+    },
+    "ZBrush": {
+        "font": "file-icons",
+        "char": "\uE9F2"
+    },
+    "Zeit": {
+        "font": "file-icons",
+        "char": "\u25B2"
+    },
+    "Zephir": {
+        "font": "file-icons",
+        "char": "\uE9C7"
+    },
+    "Zig": {
+        "font": "file-icons",
+        "char": "\u007A"
+    },
+    "Zilog": {
+        "font": "file-icons",
+        "char": "\uEB56"
+    },
+    "Zimpl": {
+        "font": "file-icons",
+        "char": "\uE9C8"
+    },
+    "ZorinOS": {
+        "font": "file-icons",
+        "char": "\uEB01"
+    },
+    "Zork": {
+        "font": "file-icons",
+        "char": "\u01B6"
+    },
+    "3D Printing": {
+        "font": "MFixx",
+        "char": "\uF100"
+    },
+    "Antenna": {
+        "font": "MFixx",
+        "char": "\uF101"
+    },
+    "Apache": {
+        "font": "MFixx",
+        "char": "\uF102"
+    },
+    "Bomb": {
+        "font": "MFixx",
+        "char": "\uF105"
+    },
+    "C": {
+        "font": "MFixx",
+        "char": "\uF106"
+    },
+    "Cassandra": {
+        "font": "MFixx",
+        "char": "\uF107"
+    },
+    "CentOS": {
+        "font": "MFixx",
+        "char": "\uF108"
+    },
+    "Coffee Bean": {
+        "font": "MFixx",
+        "char": "\uF10A"
+    },
+    "CSS": {
+        "font": "MFixx",
+        "char": "\uF10D"
+    },
+    "Database, Alt 1": {
+        "font": "MFixx",
+        "char": "\uF10F"
+    },
+    "Database, Alt 2": {
+        "font": "MFixx",
+        "char": "\uF110"
+    },
+    "DreamHost": {
+        "font": "MFixx",
+        "char": "\uF112"
+    },
+    "Elixir": {
+        "font": "MFixx",
+        "char": "\uF113"
+    },
+    "Exherbo": {
+        "font": "MFixx",
+        "char": "\uE906"
+    },
+    "Fedora": {
+        "font": "MFixx",
+        "char": "\uF115"
+    },
+    "Fire": {
+        "font": "MFixx",
+        "char": "\uF116"
+    },
+    "FreeBSD": {
+        "font": "MFixx",
+        "char": "\uF117"
+    },
+    "Gnome": {
+        "font": "MFixx",
+        "char": "\uF119"
+    },
+    "Google": {
+        "font": "MFixx",
+        "char": "\uF11A"
+    },
+    "Google, Alt": {
+        "font": "MFixx",
+        "char": "\uF11B"
+    },
+    "Google Code": {
+        "font": "MFixx",
+        "char": "\uF11C"
+    },
+    "Google Developers": {
+        "font": "MFixx",
+        "char": "\uF11D"
+    },
+    "Grails, Alt": {
+        "font": "MFixx",
+        "char": "\uF11F"
+    },
+    "Hadoop": {
+        "font": "MFixx",
+        "char": "\uF120"
+    },
+    "HTML": {
+        "font": "MFixx",
+        "char": "\uF123"
+    },
+    "iPhone": {
+        "font": "MFixx",
+        "char": "\uF124"
+    },
+    "Java, Bold": {
+        "font": "MFixx",
+        "char": "\uF126"
+    },
+    "Java Duke": {
+        "font": "MFixx",
+        "char": "\uF127"
+    },
+    "JavaScript, Alt": {
+        "font": "MFixx",
+        "char": "\uF129"
+    },
+    "Jetty": {
+        "font": "MFixx",
+        "char": "\uF12A"
+    },
+    "KDE": {
+        "font": "MFixx",
+        "char": "\uF12B"
+    },
+    "Line Graph": {
+        "font": "MFixx",
+        "char": "\uF12D"
+    },
+    "Linux Mint": {
+        "font": "MFixx",
+        "char": "\uF12E"
+    },
+    "Looking": {
+        "font": "MFixx",
+        "char": "\uF12F"
+    },
+    "MariaDB": {
+        "font": "MFixx",
+        "char": "\uF130"
+    },
+    "Maven": {
+        "font": "MFixx",
+        "char": "\uE902"
+    },
+    "Microscope": {
+        "font": "MFixx",
+        "char": "\uF131"
+    },
+    "Mobile": {
+        "font": "MFixx",
+        "char": "\uF132"
+    },
+    "Mobile, Alt": {
+        "font": "MFixx",
+        "char": "\uF133"
+    },
+    "Mobile, Broadcast": {
+        "font": "MFixx",
+        "char": "\uF134"
+    },
+    "MySQL, Alt": {
+        "font": "MFixx",
+        "char": "\uF138"
+    },
+    "NetBSD": {
+        "font": "MFixx",
+        "char": "\uF139"
+    },
+    "nginx, Alt 1": {
+        "font": "MFixx",
+        "char": "\uF13B"
+    },
+    "nginx, Alt 2": {
+        "font": "MFixx",
+        "char": "\uF13C"
+    },
+    "Objective-C": {
+        "font": "MFixx",
+        "char": "\uF13E"
+    },
+    "Oracle": {
+        "font": "MFixx",
+        "char": "\uF13F"
+    },
+    "Oracle, Alt": {
+        "font": "MFixx",
+        "char": "\uF140"
+    },
+    "OS/X": {
+        "font": "MFixx",
+        "char": "\uF141"
+    },
+    "Phone, Alt": {
+        "font": "MFixx",
+        "char": "\uF143"
+    },
+    "Phone, Retro": {
+        "font": "MFixx",
+        "char": "\uF145"
+    },
+    "PHP, Alt": {
+        "font": "MFixx",
+        "char": "\uF147"
+    },
+    "Play Framework": {
+        "font": "MFixx",
+        "char": "\uF148"
+    },
+    "Play Framework, Alt": {
+        "font": "MFixx",
+        "char": "\uF149"
+    },
+    "Plone": {
+        "font": "MFixx",
+        "char": "\uE901"
+    },
+    "PostgreSQL, Alt": {
+        "font": "MFixx",
+        "char": "\uF14B"
+    },
+    "Rails": {
+        "font": "MFixx",
+        "char": "\uF151"
+    },
+    "Rails, Alt": {
+        "font": "MFixx",
+        "char": "\uF152"
+    },
+    "Raspberry Pi": {
+        "font": "MFixx",
+        "char": "\uF14D"
+    },
+    "Satellite": {
+        "font": "MFixx",
+        "char": "\uF153"
+    },
+    "Scala, Alt": {
+        "font": "MFixx",
+        "char": "\uF155"
+    },
+    "Script": {
+        "font": "MFixx",
+        "char": "\uF156"
+    },
+    "Script, Alt": {
+        "font": "MFixx",
+        "char": "\uF157"
+    },
+    "Shell": {
+        "font": "MFixx",
+        "char": "\uF158"
+    },
+    "Solaris": {
+        "font": "MFixx",
+        "char": "\uF159"
+    },
+    "Splatter": {
+        "font": "MFixx",
+        "char": "\uF15A"
+    },
+    "Spring": {
+        "font": "MFixx",
+        "char": "\uE900"
+    },
+    "SUSE": {
+        "font": "MFixx",
+        "char": "\uF15B"
+    },
+    "SVG": {
+        "font": "MFixx",
+        "char": "\uF15C"
+    },
+    "Tomcat": {
+        "font": "MFixx",
+        "char": "\uF15E"
+    },
+    "Wireless": {
+        "font": "MFixx",
+        "char": "\uF160"
+    },
+    "X11": {
+        "font": "MFixx",
+        "char": "\uF16E"
+    }
+}
