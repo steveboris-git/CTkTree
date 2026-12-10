@@ -8,7 +8,7 @@ from CTkTree import CTkTree, icons, profiler
 def test_basic():
     App = CTk.CTk()
     frame = CTk.CTkFrame(App)
-    frame._canvas.create_text(100, 100, **icons.translate_icon("Windows", size=200))
+    frame._canvas.create_text(100, 100, **icons.translate_icon("Windows"))
     frame.pack()
     App.mainloop()
 
@@ -37,12 +37,13 @@ def test_icons():
     Tree.grid(row=0, column=0, sticky="news")
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
-    
+
     App.mainloop()
 
 
 def test_extensions():
     App = CTk.CTk()
+    App.update()
     Tree = CTkTree(App)
 
     @profiler.Profiler
@@ -52,9 +53,9 @@ def test_extensions():
             Tree.create_row("Root", text=icon, icon=icon, do_draw=False)
         Tree._generate_tree()
 
-    gen()
     Tree.grid(row=0, column=0, sticky="news")
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
-    
+    gen()
+
     App.mainloop()

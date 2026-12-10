@@ -66,7 +66,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         if iid in self._rows:
             raise KeyError(f"{iid} exists already")
 
-        if text == None:
+        if text is None:
             text = ""
 
         newrow = Row(row_id=None, text=text, icon=icon, child_line_id=None, text_id=None, icon_id=None, arrow_id=None, pos=-1, depth=0, parent=parent, children=[], numchildren=0, showchildren=False, visible=True)
@@ -83,24 +83,21 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._generate_tree()
 
     def _generate_tree(self):
-        pos = 0
         globalpos = 0
 
         self._iid_from_pos = {}
 
         def _draw_children(child: IID, depth, visible):
-            nonlocal pos
             nonlocal globalpos
             row = self._rows[child]
             start = globalpos
-            row["pos"] = pos
-            self._iid_from_pos[pos] = child
+            row["pos"] = globalpos
+            self._iid_from_pos[globalpos] = child
             row["depth"] = depth
             showchildren = row["showchildren"]
             row["visible"] = visible
 
             if visible:
-                pos += 1
                 globalpos += 1
 
             for subchild in row["children"]:
@@ -113,7 +110,8 @@ class CTkTree(CTk.CTkScrollableFrame):
         for child in self._root_rows:
             _draw_children(child, 0, True)
 
-        self._parent_canvas.configure(scrollregion=self._parent_canvas.bbox("all"))
+        self._parent_canvas.configure(scrollregion=(0, 0, 0, globalpos * (self._itemheight)))
+        self._update_layers()
 
     def _draw_row(self, iid: int | str):
         row = self._rows[iid]
@@ -139,7 +137,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             text_id = self._parent_canvas.create_text(0, 0, state="hidden")
             row["text_id"] = text_id
         if not icon_id:
-            icon_id = self._parent_canvas.create_text(0,0, state="hidden")
+            icon_id = self._parent_canvas.create_text(0, 0, state="hidden")
             row["icon_id"] = icon_id
         if not child_line_id:
             child_line_id = self._parent_canvas.create_line(0, 0, 0, 0, state="hidden")
@@ -149,6 +147,9 @@ class CTkTree(CTk.CTkScrollableFrame):
             row["arrow_id"] = arrow_id
 
         if visible:
+            if not icon and len(row["children"]) > 0:
+                icon = "folder"
+
             Shape = Shapes.Row(pos, self._indent, depth, numchildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._bg_color, font=self._font, icon=icon)
             self._reconfigure_item(row_id, Shape.RowBackground)
             self._reconfigure_item(text_id, Shape.RowText)
@@ -157,13 +158,9 @@ class CTkTree(CTk.CTkScrollableFrame):
             if len(row["children"]) > 0:
                 self._reconfigure_item(child_line_id, Shape.ChildLine)
                 p = self._parent_canvas.coords(child_line_id)
-                # print(p, p[1]-p[2])
                 self._reconfigure_item(arrow_id, Shape.ArrowBox)
             if numchildren == 0:
-                # self._parent_canvas.itemconfigure(arrow_id, state="hidden")
                 self._parent_canvas.itemconfigure(child_line_id, state="hidden")
-
-            self._parent_canvas.tag_raise("ChildLine")
 
         else:
             self._parent_canvas.itemconfigure(row_id, state="hidden")
@@ -200,7 +197,6 @@ class CTkTree(CTk.CTkScrollableFrame):
             row = self.get_row_from_id(row_id)
             if row:
                 self._rows[row]["showchildren"] = not self._rows[row]["showchildren"]
-                print(self._rows[row]["showchildren"])
                 self._generate_tree()
             return
 
@@ -266,6 +262,12 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._parent_canvas.delete(highlighter["SW"])
         self._parent_canvas.delete(highlighter["SE"])
 
+    def _update_layers(self):
+        self._parent_canvas.tag_raise("Text")
+        self._parent_canvas.tag_lower("ChildLine", "Text")
+        self._parent_canvas.tag_lower("Selector", "ChildLine")
+        self._parent_canvas.tag_lower("Highlighter", "Selector")
+
     def _highlight(self, row_id: RowId):
         pos = self._parent_canvas.coords(row_id)
         highlighter = self._row_highlighter
@@ -273,10 +275,7 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         self._reconfigure_special_row(highlighter)
         highlighter["hovering"] = row_id
-        self._parent_canvas.tag_raise("Text")
-        self._parent_canvas.tag_lower("ChildLine", "Text")
-        self._parent_canvas.tag_lower("Selector", "ChildLine")
-        self._parent_canvas.tag_lower("Highlighter", "Selector")
+        self._update_layers()
 
     def _select(self, row_id: RowId, add=False):
         pos = self._parent_canvas.coords(row_id)
@@ -292,11 +291,8 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         self._reconfigure_special_row(selector)
         selector["hovering"] = row_id
-        self._parent_canvas.tag_raise("Text")
-        self._parent_canvas.tag_lower("ChildLine", "Text")
-        self._parent_canvas.tag_lower("Selector", "ChildLine")
-        self._parent_canvas.tag_lower("Highlighter", "Selector")
-
+        self._update_layers()
+    
     def _unselect(self, row_id: RowId):
         selector = None
         if self._row_selector["hovering"] == row_id:
@@ -352,7 +348,6 @@ class CTkTree(CTk.CTkScrollableFrame):
         need_draw = False
 
         while parent != "Root":
-            print(parent)
             showchildren = self._rows[parent]["showchildren"]
             if not showchildren:
                 self._rows[parent]["showchildren"] = True

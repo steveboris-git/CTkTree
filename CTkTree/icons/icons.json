@@ -1,18 +1,18 @@
 {
     "Android": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE60E"
     },
     "Angular": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE908"
     },
     "App Store": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE613"
     },
     "Appcelerator": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6AB"
     },
     "Apple": {
@@ -20,115 +20,115 @@
         "char": "\uE925"
     },
     "Aptana": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE699"
     },
     "Asterisk": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6AC"
     },
     "Atlassian": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65B"
     },
     "Atom": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE664"
     },
     "AWS": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF103"
     },
     "Backbone": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE652"
     },
     "Bing": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE600"
     },
     "Bintray": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE694"
     },
     "Bitbucket": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE603"
     },
     "BlackBerry": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF104"
     },
     "Bootstrap": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE647"
     },
     "Bower": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE64D"
     },
     "Brackets": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69D"
     },
     "BugSense": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68D"
     },
     "Celluloid": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE66B"
     },
     "Chrome": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE643"
     },
     "Cisco": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE665"
     },
     "Clojure": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF109"
     },
     "Clojure, Alt": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE66A"
     },
     "Cloud9": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69F"
     },
     "Coda": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE693"
     },
     "Code": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE696"
     },
     "Code, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A3"
     },
     "CodeIgniter": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE680"
     },
     "CodePen": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE616"
     },
     "Codrops": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62F"
     },
     "CoffeeScript": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE651"
     },
     "Compass": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE661"
     },
     "Composer": {
@@ -136,83 +136,83 @@
         "char": "\uE683"
     },
     "Creative Commons": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE689"
     },
     "Creative Commons, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68A"
     },
     "CSS Tricks": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE601"
     },
     "CSS3": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE649"
     },
     "CSS3, Full": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE64A"
     },
     "CSSDeck": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62A"
     },
     "D": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6AF"
     },
     "Dart": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE698"
     },
     "Database": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10E"
     },
     "Debian": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF111"
     },
     "DigitalOcean": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6AE"
     },
     "Django": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE61D"
     },
     "Docker": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B0"
     },
     "Doctrine": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE674"
     },
     "Dojo": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE61C"
     },
     "DotNet / .NET": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE67F"
     },
     "Dreamweaver": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69C"
     },
     "Dropbox": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE607"
     },
     "Drupal": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE642"
     },
     "Eclipse": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69E"
     },
     "Ember": {
@@ -220,15 +220,15 @@
         "char": "\uE61B"
     },
     "Envato": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65D"
     },
     "Erlang": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF114"
     },
     "Ext JS": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68E"
     },
     "Firebase": {
@@ -236,59 +236,59 @@
         "char": "\uEA7F"
     },
     "Firefox": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE645"
     },
     "FSharp": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A7"
     },
     "Ghost": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF118"
     },
     "Ghost, Small": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE614"
     },
     "Git": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE602"
     },
     "Git, Branch": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE625"
     },
     "Git, Commit": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE629"
     },
     "Git, Compare": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE628"
     },
     "Git, Merge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE627"
     },
     "Git, Pull Request": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE626"
     },
     "GitHub": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE60A"
     },
     "GitHub, Alt": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE608"
     },
     "GitHub, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE609"
     },
     "GitHub, Full": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE617"
     },
     "GNU": {
@@ -300,19 +300,19 @@
         "char": "\uEAAE"
     },
     "Google Analytics": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE660"
     },
     "Google Cloud Platform": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B2"
     },
     "Google Drive": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE631"
     },
     "Grails": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11E"
     },
     "Groovy": {
@@ -320,7 +320,7 @@
         "char": "\uE904"
     },
     "Grunt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE903"
     },
     "Gulp": {
@@ -328,71 +328,71 @@
         "char": "\uE610"
     },
     "Hacker News": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE61A"
     },
     "Haskell": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF121"
     },
     "Heroku": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF122"
     },
     "HTML5": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE636"
     },
     "HTML5, 3D Effects": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE635"
     },
     "HTML5, Connectivity": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE634"
     },
     "HTML5, Device Access": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE633"
     },
     "HTML5, Multimedia": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE632"
     },
     "Illustrator": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B4"
     },
     "IntelliJ": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B5"
     },
     "Internet Explorer": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE644"
     },
     "Ionic": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A9"
     },
     "Java": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF125"
     },
     "JavaScript": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF128"
     },
     "JavaScript, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE681"
     },
     "JavaScript, Shield": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE64F"
     },
     "Jekyll": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE60D"
     },
     "Jenkins": {
@@ -400,59 +400,59 @@
         "char": "\uE667"
     },
     "JIRA": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65C"
     },
     "Joomla": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE641"
     },
     "jQuery": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE650"
     },
     "jQuery UI": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE654"
     },
     "Komodo": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE692"
     },
     "KrakenJS": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE685"
     },
     "KrakenJS, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE684"
     },
     "Laravel": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12C"
     },
     "Less": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE658"
     },
     "Linux": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE612"
     },
     "Magento": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE640"
     },
     "MailChimp": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69A"
     },
     "Markdown": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE63E"
     },
     "Materialize": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B6"
     },
     "Meteor": {
@@ -460,63 +460,63 @@
         "char": "\uE6A5"
     },
     "Meteor, Full": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A6"
     },
     "MIT License": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68B"
     },
     "Modernizr": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE620"
     },
     "MongoDB": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF135"
     },
     "MooTools": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE690"
     },
     "MooTools, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68F"
     },
     "Mozilla": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE686"
     },
     "mSQL Server": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF136"
     },
     "MySQL": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF137"
     },
     "Nancy": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE666"
     },
     "Net Magazine": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62E"
     },
     "NetBeans": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE69B"
     },
     "nginx": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13A"
     },
     "NodeJS": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13D"
     },
     "NodeJS, Small": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE618"
     },
     "NPM": {
@@ -524,147 +524,147 @@
         "char": "\uE91C"
     },
     "OneDrive": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE662"
     },
     "Open Source": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE671"
     },
     "OpenShift": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B7"
     },
     "Opera": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE646"
     },
     "Perl": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF142"
     },
     "PhoneGap": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF144"
     },
     "Photoshop": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B8"
     },
     "PHP": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF146"
     },
     "PostgreSQL": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14A"
     },
     "Prolog": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A1"
     },
     "Python": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14C"
     },
     "Rackspace": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6B9"
     },
     "Raphael": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65F"
     },
     "Rasberry Pi": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE622"
     },
     "React": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6BA"
     },
     "Red Hat": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14E"
     },
     "Redis": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14F"
     },
     "RequireJS": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE670"
     },
     "Responsive": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE697"
     },
     "Ruby": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF150"
     },
     "Ruby on Rails": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE63B"
     },
     "Ruby, Rough": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE691"
     },
     "Rust": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A8"
     },
     "Safari": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE648"
     },
     "Sass": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE64B"
     },
     "Scala": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF154"
     },
     "ScriptCS": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6BC"
     },
     "Scrum": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A0"
     },
     "Sencha Touch": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE68C"
     },
     "SizzleJS": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE688"
     },
     "Smashing Magazine": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62D"
     },
     "Snap.svg": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65E"
     },
     "Spark": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6BD"
     },
     "SQLlite": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6C4"
     },
     "Stack Overflow": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE610"
     },
     "Streamline": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE605"
     },
     "Stylus": {
@@ -676,19 +676,19 @@
         "char": "\uE986"
     },
     "Swift": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE655"
     },
     "Symfony": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15D"
     },
     "Symfony, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE657"
     },
     "TechCrunch": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62C"
     },
     "Terminal": {
@@ -696,39 +696,39 @@
         "char": "\uF0C8"
     },
     "Terminal, Badge": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6A2"
     },
     "Travis": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE67E"
     },
     "Trello": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE65A"
     },
     "TYPO3": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE672"
     },
     "Ubuntu": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15F"
     },
     "UI Kit": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE673"
     },
     "Unity": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE621"
     },
     "Vim": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE6C5"
     },
     "Visual Studio": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE60C"
     },
     "W3C": {
@@ -736,35 +736,35 @@
         "char": "\uEBAC"
     },
     "Web Platform": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE66F"
     },
     "Windows": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE60F"
     },
     "WordPress": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF161"
     },
     "Yahoo": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE615"
     },
     "Yahoo, Small": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE62B"
     },
     "Yeoman": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE67A"
     },
     "Yii": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE682"
     },
     "Zend": {
-        "font": "DevOpIcons",
+        "font": "devopicons",
         "char": "\uE678"
     },
     "1C": {
@@ -1024,7 +1024,7 @@
         "char": "\uE92F"
     },
     "Arch Linux": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\u0041"
     },
     "Arduino": {
@@ -1304,7 +1304,7 @@
         "char": "\uE962"
     },
     "C#": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10C"
     },
     "C# Script": {
@@ -1312,7 +1312,7 @@
         "char": "\uE9E2"
     },
     "C++": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10B"
     },
     "Cabal": {
@@ -2080,7 +2080,7 @@
         "char": "\u223F"
     },
     "Gentoo": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE905"
     },
     "Ghostscript": {
@@ -2144,7 +2144,7 @@
         "char": "\uE97A"
     },
     "Gradle": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE904"
     },
     "Grammatical Framework": {
@@ -4372,287 +4372,287 @@
         "char": "\u01B6"
     },
     "3D Printing": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF100"
     },
     "Antenna": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF101"
     },
     "Apache": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF102"
     },
     "Bomb": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF105"
     },
     "C": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF106"
     },
     "Cassandra": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF107"
     },
     "CentOS": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF108"
     },
     "Coffee Bean": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10A"
     },
     "CSS": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10D"
     },
     "Database, Alt 1": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF10F"
     },
     "Database, Alt 2": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF110"
     },
     "DreamHost": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF112"
     },
     "Elixir": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF113"
     },
     "Exherbo": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE906"
     },
     "Fedora": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF115"
     },
     "Fire": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF116"
     },
     "FreeBSD": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF117"
     },
     "Gnome": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF119"
     },
     "Google": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11A"
     },
     "Google, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11B"
     },
     "Google Code": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11C"
     },
     "Google Developers": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11D"
     },
     "Grails, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF11F"
     },
     "Hadoop": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF120"
     },
     "HTML": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF123"
     },
     "iPhone": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF124"
     },
     "Java, Bold": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF126"
     },
     "Java Duke": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF127"
     },
     "JavaScript, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF129"
     },
     "Jetty": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12A"
     },
     "KDE": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12B"
     },
     "Line Graph": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12D"
     },
     "Linux Mint": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12E"
     },
     "Looking": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF12F"
     },
     "MariaDB": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF130"
     },
     "Maven": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE902"
     },
     "Microscope": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF131"
     },
     "Mobile": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF132"
     },
     "Mobile, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF133"
     },
     "Mobile, Broadcast": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF134"
     },
     "MySQL, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF138"
     },
     "NetBSD": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF139"
     },
     "nginx, Alt 1": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13B"
     },
     "nginx, Alt 2": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13C"
     },
     "Objective-C": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13E"
     },
     "Oracle": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF13F"
     },
     "Oracle, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF140"
     },
     "OS/X": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF141"
     },
     "Phone, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF143"
     },
     "Phone, Retro": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF145"
     },
     "PHP, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF147"
     },
     "Play Framework": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF148"
     },
     "Play Framework, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF149"
     },
     "Plone": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE901"
     },
     "PostgreSQL, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14B"
     },
     "Rails": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF151"
     },
     "Rails, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF152"
     },
     "Raspberry Pi": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF14D"
     },
     "Satellite": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF153"
     },
     "Scala, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF155"
     },
     "Script": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF156"
     },
     "Script, Alt": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF157"
     },
     "Shell": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF158"
     },
     "Solaris": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF159"
     },
     "Splatter": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15A"
     },
     "Spring": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uE900"
     },
     "SUSE": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15B"
     },
     "SVG": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15C"
     },
     "Tomcat": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF15E"
     },
     "Wireless": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF160"
     },
     "X11": {
-        "font": "MFixx",
+        "font": "mfixx",
         "char": "\uF16E"
     }
 }

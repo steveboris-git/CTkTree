@@ -1,6 +1,9 @@
-import cProfile, pstats, io
+import cProfile
+import pstats
+import io
 from pstats import SortKey
 import time
+
 
 def Profiler(function):
 
@@ -15,8 +18,8 @@ def Profiler(function):
         sortby = SortKey.CUMULATIVE
         ps = pstats.Stats(pr, stream=s).sort_stats(sortby)
         ps.print_stats()
-        ps.dump_stats("profile.prof")
+        ps.dump_stats("profile.tmp")
         print(s.getvalue())
-        print(time.time()-start)
+        print(time.time() - start)
         return returnval
     return inner

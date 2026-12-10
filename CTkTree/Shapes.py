@@ -45,7 +45,7 @@ class Shapes:
             midy = itemheight * pos + spacing / 2 + halfheight - 1
             self.ArrowBox: Template = {
                 "coords": [midx - 7, midy - 7, midx + 7, midy + 7],
-                "options": {"state": "normal", "fill": "gray50", "tags": ("Text", "Arrow")}
+                "options": {"state": "normal", "fill": "", "width": 0, "tags": ("Text", "Arrow")}
             }
 
             if icon:

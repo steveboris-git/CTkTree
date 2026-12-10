@@ -1,6 +1,7 @@
 import customtkinter as CTk
 from pathlib import Path
 import json
+from tkinter import font as TkFont
 import threading
 
 
@@ -33,21 +34,35 @@ def _get_extensions():
     return extensions
 
 
+def _get_fonts():
+    fonts = (Path(__file__).parent / "icons").glob("*.otf")
+    iconfonts: dict[str, CTk.CTkFont] = {}
+    for font in fonts:
+        CTk.FontManager.load_font(font.as_posix())
+    for font in ["devopicons", "mfixx", "file-icons", "fontawesome", "octicons"]:
+        iconfonts[font] = CTk.CTkFont(font, 15)
+    return iconfonts
+
+
 ICONS: dict[str, dict[str, str]] = _get_icons()
 EXTENSIONS: dict[str, dict[str, str]] = _get_extensions()
+FONTS: dict[str, CTk.CTkFont] | None = None
 
-fonts = (Path(__file__).parent / "icons").glob("*.otf")
-for font in fonts:
-    CTk.FontManager.load_font(font.as_posix())
 
-def translate_icon(icon: str, size: int = 20):
+def translate_icon(icon: str):
+    global FONTS
+    if FONTS is None:
+        FONTS = _get_fonts()
     if icon in EXTENSIONS:
         font = EXTENSIONS[icon]["font"]
         char = EXTENSIONS[icon]["char"]
         text_color = EXTENSIONS[icon]["text_color"]
-    else:
+    elif icon in ICONS:
         font = ICONS[icon]["font"]
         char = ICONS[icon]["char"]
         text_color = _apply_appearance_mode(CTk.ThemeManager.theme["CTkLabel"]["text_color"])
-    font = CTk.CTkFont(font, size=size)
-    return {"font": font, "text": char, "fill": text_color}
+    else:
+        font = "octicons"
+        char = "\uf011"
+        text_color = _apply_appearance_mode(CTk.ThemeManager.theme["CTkLabel"]["text_color"])
+    return {"font": FONTS[font], "text": char, "fill": text_color}

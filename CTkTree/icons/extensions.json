@@ -6,9 +6,6 @@
 		"mf": "mfixx",
 		"octicons": "octicons"
 	},
-	"file": "_file",
-	"folder": "_folder",
-	"rootFolder": "_repo",
 	"iconDefinitions": {
 		"_file": {
 			"fontId": "octicons",
@@ -11798,6 +11795,9 @@
 		}
 	},
 	"fileExtensions": {
+		"file": "_file",
+		"folder": "_folder",
+		"rootFolder": "_repo",
 		"1": "_manpage_dark-green",
 		"2": "_manpage_dark-green",
 		"3": "_manpage_dark-green",
