@@ -10,11 +10,15 @@ from tqdm import tqdm
 def test_C():
     App = CTk.CTk()
     App.geometry("1000x1000")
+    App.configure(topmost=True)
     Tree = CTkTree(App, rootalias="C:/Users")
     Root = Path("C:/Users")
     Tree.grid(row=0, column=0, sticky="news")
+    Tree._parent_canvas.configure(scrollregion=(0, 0, 0, 10000))
+    Tree._parent_canvas.yview_moveto(.65)
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
+    App.update()
     cur = 0
     selection = 0
 
@@ -40,7 +44,7 @@ def test_C():
         with open(walkfile, "w") as f:
             f.write("\n".join(files))
 
-    @profiler.Profiler
+    # @profiler.Profiler
     def gen():
         with open(walkfile, "r", encoding="utf-8") as f:
             number = 0
@@ -60,7 +64,8 @@ def test_C():
         Tree._generate_tree()
     gen()
     App.update()
-    Tree.select(selection)
+    Resetbutton = CTk.CTkButton(App, command=Tree._generate_tree)
+    Resetbutton.grid(row=1, column=0)
     App.mainloop()
 
 
@@ -72,6 +77,7 @@ def test_C_with_icons():
     Tree.grid(row=0, column=0, sticky="news")
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
+    App.update()
     cur = 0
     selection = 0
 
@@ -112,6 +118,7 @@ def test_C_with_icons():
                     Tree.create_row(parent, file, file, icon=icon, do_draw=False)
                     number += 1
                 except BaseException as e:
+                    breakpoint()
                     print(e)
 
             f.seek(0)
@@ -121,7 +128,7 @@ def test_C_with_icons():
         Tree._generate_tree()
     gen()
     App.update()
-    Tree.select(selection)
+    # Tree.select(selection)
     App.mainloop()
 
 
@@ -129,7 +136,7 @@ def test_C_unfold(monkeypatch):
     App = CTk.CTk()
     App.geometry("1000x1000")
     Tree = CTkTree(App, rootalias="C:/Users")
-    monkeypatch.setattr(CTkTree, "_draw_row", lambda self, row: print(row))
+    # monkeypatch.setattr(CTkTree, "_draw_row", lambda self, row: print(row))
     Root = Path("C:/Users")
     Tree.grid(row=0, column=0, sticky="news")
     App.grid_columnconfigure(0, weight=1)
@@ -156,11 +163,11 @@ def test_C_unfold(monkeypatch):
         with open(walkfile, "w") as f:
             f.write("\n".join(files))
 
-    @profiler.Profiler
+    # @profiler.Profiler
     def gen():
         with open(walkfile, "r", encoding="utf-8") as f:
             number = 0
-            try: 
+            try:
                 for x in f.read().splitlines():
                     try:
                         file, parent = x.split(",,,")
@@ -176,7 +183,8 @@ def test_C_unfold(monkeypatch):
             selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
 
         for row in Tree._rows.values():
-            row["showchildren"] = True
+            if len(row["children"]) > 0:
+                row["showchildren"] = True
 
         Tree._generate_tree()
     gen()

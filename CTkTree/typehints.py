@@ -7,6 +7,7 @@ if TYPE_CHECKING:
 
 type IID = str | int
 type RowId = str | int
+type POS = int
 
 
 class Template(TypedDict):
@@ -22,13 +23,14 @@ class Row(TypedDict):
     arrow_id: int | None
     text: str
     icon: str | None
-    pos: int
+    pos: POS
     depth: int
-    parent: str | int
-    children: list[str | int]
+    parent: IID
+    children: list[IID]
     numchildren: int
     showchildren: bool
     visible: bool
+    drawn: bool
 
 
 class SpecialRow(TypedDict):

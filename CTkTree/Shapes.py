@@ -78,7 +78,7 @@ class Shapes:
 
             self.RowHighlight: Template = {
                 "coords": [(x1 + radius, y1), (x2 - radius, y1), (x2, y1 + radius), (x2, y2 - radius), (x2 - radius, y2), (x1 + radius, y2), (x1, y2 - radius), (x1, y1 + radius)],
-                "options": {"fill": self.highlight_color, "width": 0, "state": "normal", "tags": ("Highlighter")}
+                "options": {"fill": self.highlight_color, "width": 0, "outline": "", "state": "normal", "tags": ("Highlighter")}
             }
 
             x2 -= 1
@@ -132,7 +132,7 @@ class Shapes:
 
             self.RowHighlight: Template = {
                 "coords": [(x1 + radius, y1), (x2 - radius, y1), (x2, y1 + radius), (x2, y2 - radius), (x2 - radius, y2), (x1 + radius, y2), (x1, y2 - radius), (x1, y1 + radius)],
-                "options": {"fill": self.highlight_color, "width": 0, "state": "normal", "tags": ("Selector")}
+                "options": {"fill": self.highlight_color, "width": 0, "outline": "", "state": "normal", "tags": ("Selector")}
             }
 
             x2 -= 1

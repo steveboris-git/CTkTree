@@ -25,6 +25,7 @@ def test_icons():
     App = CTk.CTk()
     Tree = CTkTree(App)
     Tree.pack()
+    App.update()
 
     @profiler.Profiler
     def gen():
