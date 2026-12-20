@@ -29,7 +29,7 @@ class Row(TypedDict):
     children: list[IID]
     numchildren: int
     showchildren: bool
-    visible: bool
+    visiblechildren: int
     drawn: bool
 
 

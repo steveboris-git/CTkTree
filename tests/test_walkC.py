@@ -13,9 +13,7 @@ def test_C():
     App.configure(topmost=True)
     Tree = CTkTree(App, rootalias="C:/Users")
     Root = Path("C:/Users")
-    Tree.grid(row=0, column=0, sticky="news")
-    Tree._parent_canvas.configure(scrollregion=(0, 0, 0, 10000))
-    Tree._parent_canvas.yview_moveto(.65)
+    Tree.grid(row=0, column=0, sticky="news", columnspan=2)
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
     App.update()
@@ -64,8 +62,12 @@ def test_C():
         Tree._generate_tree()
     gen()
     App.update()
+    print(selection)
+    Tree.select(selection)
     Resetbutton = CTk.CTkButton(App, command=Tree._generate_tree)
     Resetbutton.grid(row=1, column=0)
+    Slider = CTk.CTkSlider(App, command=Tree._parent_canvas.yview_moveto)
+    Slider.grid(row=1, column=1)
     App.mainloop()
 
 
@@ -182,12 +184,12 @@ def test_C_unfold(monkeypatch):
             nonlocal selection
             selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
 
-        for row in Tree._rows.values():
+        for iid, row in Tree._rows.items():
             if len(row["children"]) > 0:
-                row["showchildren"] = True
+                Tree._show_children(True, iid)
 
         Tree._generate_tree()
     gen()
     App.update()
-    Tree.select(selection)
+    # Tree.select(selection)
     App.mainloop()
