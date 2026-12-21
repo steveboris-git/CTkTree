@@ -1,0 +1,16 @@
+[project]
+name = "CTkTree"
+version = "1.0.0"
+license = "MIT"
+dependencies = [
+    "customtkinter >= 6.0.0"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest"
+]
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
