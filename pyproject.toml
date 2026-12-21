@@ -8,6 +8,11 @@ dependencies = ["customtkinter >= 6.0.0"]
 [project.optional-dependencies]
 test = ["pytest"]
 
+[project.poetry]
+packages = [
+    { include = "CTkTree" }
+]
+
 [build-system]
 requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
