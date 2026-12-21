@@ -1,12 +1,11 @@
 import customtkinter as CTk
 from tkinter import Event
-from typing import Literal, cast
+from typing import Literal
 from collections.abc import Callable
 import math
 
 from .Shapes import Shapes
 from .typehints import Template, Row, SpecialRow, IID, RowId, POS
-from .profiler import Profiler
 from .icons import *
 
 
@@ -288,7 +287,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             arrow_id = self._parent_canvas.create_rectangle(0, 0, 0, 0, state="hidden")
             row["arrow_id"] = arrow_id
 
-        if not icon and len(row["children"]) > 0:
+        if len(row["children"]) > 0:
             if showchildren:
                 icon = "ArrowDown"
             else:

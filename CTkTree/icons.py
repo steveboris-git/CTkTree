@@ -1,9 +1,6 @@
 import customtkinter as CTk
 from pathlib import Path
 import json
-from tkinter import font as TkFont
-import threading
-
 
 def _apply_appearance_mode(color):  # from Original CTk
     if isinstance(color, (tuple, list)):
@@ -44,7 +41,7 @@ def _get_fonts():
     iconfonts: dict[str, CTk.CTkFont] = {}
     for font in fonts:
         CTk.FontManager.load_font(font.as_posix())
-    for font in ["devopicons", "mfixx", "file-icons", "fontawesome", "octicons"]:
+    for font in ["devopicons", "mfixx", "file-icons", "fontawesome", "octicons", "Segoe UI Symbol"]:
         iconfonts[font] = CTk.CTkFont(font, 15)
     return iconfonts
 

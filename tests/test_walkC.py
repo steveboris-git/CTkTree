@@ -1,10 +1,8 @@
 import random
-import threading
 
 from CTkTree import CTkTree, profiler
 import customtkinter as CTk
 from pathlib import Path
-from tqdm import tqdm
 
 
 def test_C():
@@ -23,7 +21,7 @@ def test_C():
     def walk(root: Path):
         outfiles = []
         try:
-            for path, dirs, files in tqdm(root.walk()):
+            for path, dirs, files in (root.walk()):
                 nonlocal cur
                 for f in files:
                     file = f"{(path / f).as_posix()},,,{(path).as_posix()}"
@@ -52,8 +50,7 @@ def test_C():
                     Tree.create_row(parent, file, file, do_draw=False)
                     number += 1
                 except BaseException as e:
-                    breakpoint()
-                    print(e)
+                    raise BaseException(e)
 
             f.seek(0)
             nonlocal selection
@@ -86,7 +83,7 @@ def test_C_with_icons():
     def walk(root: Path):
         outfiles = []
         try:
-            for path, dirs, files in tqdm(root.walk()):
+            for path, dirs, files in (root.walk()):
                 nonlocal cur
                 for f in files:
                     file = f"{(path / f).as_posix()},,,{(path).as_posix()}"
@@ -120,8 +117,7 @@ def test_C_with_icons():
                     Tree.create_row(parent, file, file, icon=icon, do_draw=False)
                     number += 1
                 except BaseException as e:
-                    breakpoint()
-                    print(e)
+                    raise BaseException(e)
 
             f.seek(0)
             nonlocal selection
@@ -150,7 +146,7 @@ def test_C_unfold(monkeypatch):
 
     def walk(root: Path):
         outfiles = []
-        for path, dirs, files in tqdm(root.walk()):
+        for path, dirs, files in (root.walk()):
             nonlocal cur
             for f in files:
                 file = f"{(path / f).as_posix()},,,{(path).as_posix()}"
