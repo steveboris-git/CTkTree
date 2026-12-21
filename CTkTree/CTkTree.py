@@ -12,27 +12,27 @@ from .icons import *
 class CTkTree(CTk.CTkScrollableFrame):
     def __init__(self,
                  master,
-                 indent: int = 2,
-                 spacing: int = 5,
-                 itemheight: int = 30,
+                 padx: int = 2,
+                 pady: int = 5,
+                 rowheight: int = 30,
                  command: Callable | None = None,
                  hovercommand: Callable | None = None,
 
                  font: CTk.CTkFont | None = None,
                  text_color: str | tuple[str, str] | None = None,
+                 row_color: str | tuple[str, str] | None = None,
                  highlight_color: str | tuple[str, str] | None = None,
-                 cell_color: str | tuple[str, str] | None = None,
                  selection_color: str | tuple[str, str] | None = None,
-                 cell_radius: int | None = None,
+                 row_radius: int | None = None,
 
                  rootalias: str = "Root",
                  **kwargs
                  ):
         super().__init__(master, **kwargs)
 
-        self._indent = self._apply_widget_scaling(indent)
-        self._spacing = self._apply_widget_scaling(spacing)
-        self._itemheight = self._apply_widget_scaling(itemheight)
+        self._padx = self._apply_widget_scaling(padx)
+        self._pady = self._apply_widget_scaling(pady)
+        self._rowheight = self._apply_widget_scaling(rowheight)
         self._rowwidth = self._apply_widget_scaling(self._parent_frame.winfo_width())
         self._command = command
         self._hovercommand = hovercommand
@@ -40,9 +40,9 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._font = font if font else CTk.CTkFont(size=15)
         self._text_color = self._apply_appearance_mode(text_color if text_color else CTk.ThemeManager.theme["CTkLabel"]["text_color"])
         self._highlight_color = self._apply_appearance_mode(highlight_color if highlight_color else CTk.ThemeManager.theme["CTkFrame"]["top_fg_color"])
-        self._cell_color = self._apply_appearance_mode(cell_color if cell_color else CTk.ThemeManager.theme["CTkFrame"]["fg_color"])
+        self._row_color = self._apply_appearance_mode(row_color if row_color else self._parent_frame._fg_color)
         self._selection_color = self._apply_appearance_mode(selection_color if selection_color else CTk.ThemeManager.theme["CTkButton"]["fg_color"])
-        self._cell_radius = cell_radius if cell_radius else CTk.ThemeManager.theme["CTkFrame"]["corner_radius"]
+        self._row_radius = row_radius if row_radius else CTk.ThemeManager.theme["CTkFrame"]["corner_radius"]
 
         self.unbind("<Configure>")
         self._parent_canvas.bind("<Configure>", self._resize, add="+")
@@ -94,7 +94,7 @@ class CTkTree(CTk.CTkScrollableFrame):
     def _generate_tree(self):
         if len(self._rows) <= 1:
             return
-        height = math.floor(self._itemheight)
+        height = math.floor(self._rowheight)
         RESERVE = 5
 
         # Initialize the start and end in Rownumbers
@@ -213,7 +213,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                 add = True
 
         self._update_layers()
-        self._parent_canvas.configure(scrollregion=(0, 0, 0, self._rows[self._rootalias]["visiblechildren"] * (self._itemheight)))
+        self._parent_canvas.configure(scrollregion=(0, 0, 0, self._rows[self._rootalias]["visiblechildren"] * (self._rowheight)))
         self.update_idletasks()
 
     def _hide_row(self, iid: IID):
@@ -293,7 +293,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             else:
                 icon = "ArrowRight"
 
-        Shape = Shapes.Row(pos, self._indent, depth, visiblechildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._cell_color, font=self._font, icon=icon)
+        Shape = Shapes.Row(pos, self._padx, depth, visiblechildren, self._pady, self._rowheight, self._rowwidth, text, self._text_color, self._row_color, font=self._font, icon=icon)
         self._reconfigure_item(row_id, Shape.RowBackground)
         self._reconfigure_item(text_id, Shape.RowText)
         if icon:
@@ -411,7 +411,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._cell_radius),
+                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._row_radius),
                     "hovering": 0
                     }
         else:
@@ -420,7 +420,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._cell_radius),
+                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._row_radius),
                     "hovering": 0
                     }
 
@@ -514,7 +514,7 @@ class CTkTree(CTk.CTkScrollableFrame):
 
     def _resize(self, event: Event):
         self._generate_tree()
-        self._rowwidth = event.width - self._indent
+        self._rowwidth = event.width - self._padx
         for row in self._rows.values():
             if not row["row_id"]:
                 continue
@@ -529,7 +529,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._row_selector["Shape"].resize(event.width)
             self._reconfigure_special_row(self._row_selector)
 
-    def create_row(self, parent: Literal["Root"] | IID | int, iid: IID | int | None = None, text: str | None = None, icon: str | None = None, do_draw: bool = True):
+    def create_row(self, parent: Literal["Root"] | IID | int, iid: IID | int | None = None, text: str | None = None, icon: str | None = None, showchildren: bool = False, do_draw: bool = True):
         """Creates a new row inside the tree. The row is placed after the last child of the selected parent
 
         Args:
@@ -564,7 +564,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         if text is None:
             text = ""
 
-        newrow = self._new_row_dict(text, icon, parent)
+        newrow = self._new_row_dict(text, icon, parent, 0, showchildren)
 
         self._rows[iid] = newrow
         self._parent_row[iid] = parent
@@ -793,16 +793,16 @@ class CTkTree(CTk.CTkScrollableFrame):
         if "hovercommand" in kwargs:
             self._hovercommand = kwargs.pop("hovercommand")
 
-        if "indent" in kwargs:
-            self._indent = kwargs.pop("indent")
+        if "padx" in kwargs:
+            self._padx = kwargs.pop("padx")
             require_regen = True
 
-        if "itemheight" in kwargs:
-            self._itemheight = kwargs.pop("itemheight")
+        if "rowheight" in kwargs:
+            self._rowheight = kwargs.pop("rowheight")
             require_regen = True
 
-        if "spacing" in kwargs:
-            self._spacing = kwargs.pop("spacing")
+        if "pady" in kwargs:
+            self._pady = kwargs.pop("pady")
             require_regen = True
 
         if "font" in kwargs:
@@ -817,16 +817,16 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._highlight_color = kwargs.pop("highlight_color")
             require_regen = True
 
-        if "cell_color" in kwargs:
-            self._cell_color = kwargs.pop("cell_color")
+        if "row_color" in kwargs:
+            self._row_color = kwargs.pop("row_color")
             require_regen = True
 
         if "selection_color" in kwargs:
             self._selection_color = kwargs.pop("selection_color")
             require_regen = True
 
-        if "cell_radius" in kwargs:
-            self._cell_radius = kwargs.pop("cell_radius")
+        if "row_radius" in kwargs:
+            self._row_radius = kwargs.pop("row_radius")
             require_regen = True
 
         super().configure(**kwargs)
@@ -838,12 +838,12 @@ class CTkTree(CTk.CTkScrollableFrame):
             return self._command
         elif attribute_name == "hovercommand":
             return self._hovercommand
-        elif attribute_name == "indent":
-            return self._indent
-        elif attribute_name == "itemheight":
-            return self._itemheight
-        elif attribute_name == "spacing":
-            return self._spacing
+        elif attribute_name == "padx":
+            return self._padx
+        elif attribute_name == "rowheight":
+            return self._rowheight
+        elif attribute_name == "pady":
+            return self._pady
         elif attribute_name == "font":
             return self._font
         elif attribute_name == "text_color":
@@ -851,11 +851,11 @@ class CTkTree(CTk.CTkScrollableFrame):
         elif attribute_name == "highlight_color":
             return self._highlight_color
         elif attribute_name == "cell_color":
-            return self._cell_color
+            return self._row_color
         elif attribute_name == "selection_color":
             return self._selection_color
         elif attribute_name == "cell_radius":
-            return self._cell_radius
+            return self._row_radius
         else:
             return super().cget(attribute_name)
 

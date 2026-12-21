@@ -1,5 +1,5 @@
 
-from typing import Any, Literal, TypedDict, TYPE_CHECKING
+from typing import Any, TypedDict, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .Shapes import Shapes

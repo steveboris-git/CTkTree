@@ -87,5 +87,3 @@ def test_rows():
     assert not Tree.cget_row("1", "showchildren")
     Tree.unfold("10")
     assert Tree.cget_row("0", "visiblechildren") == 10 # pyright: ignore[reportOperatorIssue]
-    Tree.mainloop()
-

@@ -1,5 +1,3 @@
-
-from typing import Any, TypedDict
 import math
 
 from .icons import translate_icon
@@ -11,11 +9,11 @@ class Shapes:
     class Row:
         def __init__(self,
                      pos: int,
-                     indent: int | float,
+                     padx: int | float,
                      depth: int | float,
                      numchildren: int,
-                     spacing: int | float,
-                     itemheight: int | float,
+                     pady: int | float,
+                     rowheight: int | float,
                      rowwidth: int | float,
                      text: str,
                      text_color: str,
@@ -24,25 +22,25 @@ class Shapes:
                      icon: str | None
                      ):
 
-            halfheight = itemheight / 2
+            halfheight = rowheight / 2
 
             self.RowBackground: Template = {
-                "coords": [indent, itemheight * pos + spacing, rowwidth, itemheight * pos + itemheight],
+                "coords": [padx, rowheight * pos + pady, rowwidth, rowheight * pos + rowheight],
                 "options": {"fill": bg_color, "outline": bg_color, "state": "normal", "tags": ("BG")}
             }
 
             self.RowText: Template = {
-                "coords": [indent + 30 + depth * 10, itemheight * pos + spacing / 2 + halfheight],
+                "coords": [padx + 30 + depth * 10, rowheight * pos + pady / 2 + halfheight],
                 "options": {"text": text, "anchor": "w", "state": "normal", "fill": text_color, "font": font, "tags": ("Text")}
             }
 
             self.ChildLine: Template = {
-                "coords": [indent + 10 + depth * 10, itemheight * (pos + 1) + spacing, indent + 10 + depth * 10, itemheight * (pos + 1) + numchildren * (itemheight)],
+                "coords": [padx + 10 + depth * 10, rowheight * (pos + 1) + pady, padx + 10 + depth * 10, rowheight * (pos + 1) + numchildren * (rowheight)],
                 "options": {"fill": "gray50", "state": "normal", "tags": ("ChildLine")}
             }
 
-            midx = indent + 15 + depth * 10
-            midy = itemheight * pos + spacing / 2 + halfheight - 1
+            midx = padx + 15 + depth * 10
+            midy = rowheight * pos + pady / 2 + halfheight - 1
             self.ArrowBox: Template = {
                 "coords": [midx - 7, midy - 7, midx + 7, midy + 7],
                 "options": {"state": "normal", "fill": "", "width": 0, "tags": ("Text", "Arrow")}
