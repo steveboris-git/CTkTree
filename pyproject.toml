@@ -1,7 +1,10 @@
 [project]
 name = "CTkTree"
-version = "1.0.0"
+version = "1.0.1"
+description = "A customtkinter widget that shows data in a foldable view"
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE", "NOTICE.txt"]
 requires-python = ">= 3.7"
 dependencies = ["customtkinter >= 6.0.0"]
 
