@@ -63,7 +63,7 @@ def test_C():
     gen()
     App.update()
     print(selection)
-    Tree.select(selection)
+    Tree.select(str(selection))
     Resetbutton = CTk.CTkButton(App, command=Tree._generate_tree)
     Resetbutton.grid(row=1, column=0)
     Slider = CTk.CTkSlider(App, command=Tree._parent_canvas.yview_moveto)
@@ -141,6 +141,8 @@ def test_C_unfold(monkeypatch):
     # monkeypatch.setattr(CTkTree, "_draw_row", lambda self, row: print(row))
     Root = Path("C:/Users")
     Tree.grid(row=0, column=0, sticky="news")
+    profilerfunction = profiler.Profiler(CTkTree._generate_tree)
+    monkeypatch.setattr(CTkTree, "_generate_tree", profilerfunction)
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
     cur = 0
@@ -165,7 +167,6 @@ def test_C_unfold(monkeypatch):
         with open(walkfile, "w") as f:
             f.write("\n".join(files))
 
-    # @profiler.Profiler
     def gen():
         with open(walkfile, "r", encoding="utf-8") as f:
             number = 0

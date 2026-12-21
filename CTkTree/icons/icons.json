@@ -1,4 +1,12 @@
 {
+    "ArrowDown": {
+        "font": "devopicons",
+        "char": "\u25BC"
+    },
+    "ArrowRight": {
+        "font": "devopicons",
+        "char": "\u25B6"
+    },
     "Android": {
         "font": "devopicons",
         "char": "\uE60E"

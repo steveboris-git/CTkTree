@@ -5,7 +5,7 @@ if TYPE_CHECKING:
     from .Shapes import Shapes
 
 
-type IID = str | int
+type IID = str
 type RowId = str | int
 type POS = int
 

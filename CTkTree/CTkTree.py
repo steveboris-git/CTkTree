@@ -17,33 +17,42 @@ class CTkTree(CTk.CTkScrollableFrame):
                  spacing: int = 5,
                  itemheight: int = 30,
                  command: Callable | None = None,
+                 hovercommand: Callable | None = None,
 
-                 rootalias: str = "Root"
+                 font: CTk.CTkFont | None = None,
+                 text_color: str | tuple[str, str] | None = None,
+                 highlight_color: str | tuple[str, str] | None = None,
+                 cell_color: str | tuple[str, str] | None = None,
+                 selection_color: str | tuple[str, str] | None = None,
+                 cell_radius: int | None = None,
+
+                 rootalias: str = "Root",
+                 **kwargs
                  ):
-        super().__init__(master)
+        super().__init__(master, **kwargs)
 
         self._indent = self._apply_widget_scaling(indent)
         self._spacing = self._apply_widget_scaling(spacing)
         self._itemheight = self._apply_widget_scaling(itemheight)
         self._rowwidth = self._apply_widget_scaling(self._parent_frame.winfo_width())
         self._command = command
-        self._rootname = rootalias
-        self._font = CTk.CTkFont(size=15)
-        self._text_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkLabel"]["text_color"])
-        self._highlight_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkFrame"]["top_fg_color"])
-        self._bg_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkFrame"]["fg_color"])
-        self._selection_color = self._apply_appearance_mode(CTk.ThemeManager.theme["CTkButton"]["fg_color"])
-        self._corner_radius = CTk.ThemeManager.theme["CTkFrame"]["corner_radius"]
+        self._hovercommand = hovercommand
+        self._rootalias = rootalias
+        self._font = font if font else CTk.CTkFont(size=15)
+        self._text_color = self._apply_appearance_mode(text_color if text_color else CTk.ThemeManager.theme["CTkLabel"]["text_color"])
+        self._highlight_color = self._apply_appearance_mode(highlight_color if highlight_color else CTk.ThemeManager.theme["CTkFrame"]["top_fg_color"])
+        self._cell_color = self._apply_appearance_mode(cell_color if cell_color else CTk.ThemeManager.theme["CTkFrame"]["fg_color"])
+        self._selection_color = self._apply_appearance_mode(selection_color if selection_color else CTk.ThemeManager.theme["CTkButton"]["fg_color"])
+        self._cell_radius = cell_radius if cell_radius else CTk.ThemeManager.theme["CTkFrame"]["corner_radius"]
 
         self.unbind("<Configure>")
         self._parent_canvas.bind("<Configure>", self._resize, add="+")
         self._parent_canvas.bind("<Motion>", self._check_highlight, add="+")
         self._parent_canvas.bind("<Button-1>", self._check_selected, add="+")
         self._parent_canvas.bind("<Control-Button-1>", self._check_add_select, add="+")
-        self._parent_canvas.bind("<Shift-Button-1>", self._check_multi_select, add="+")
-        # self._parent_canvas.configure(yscrollcommand=self._on_scroll)
+        # self._parent_canvas.bind("<Shift-Button-1>", self._check_multi_select, add="+") #Unreliable
         self._scrollbar.configure(command=self._on_scroll)
-        self._rows: dict[IID, Row] = {"Root": self._new_row_dict(parent="RootEnd", depth=-1, showchildren=True)}
+        self._rows: dict[IID, Row] = {self._rootalias: self._new_row_dict(parent="RootEnd", depth=-1, showchildren=True)}
         self._iid_from_row_id: dict[RowId, IID] = {}
         self._iid_from_pos: dict[POS, IID] = {}
         self._iid_drawn: list[IID] = []
@@ -54,13 +63,17 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._init_highlighters()
         self.update()
 
+    @property
+    def rows(self):
+        return [row for row in self._rows if row != self._rootalias]
+
     def _gen_iid(self):
-        while self._iid in self._rows:
+        while str(self._iid) in self._rows:
             self._iid += 1
 
-        return self._iid
+        return str(self._iid)
 
-    def _new_row_dict(self, text="", icon=None, parent: IID = "Root", depth=0, showchildren=False):
+    def _new_row_dict(self, text="", icon=None, parent: IID | None = None, depth=0, showchildren=False):
         return Row(
             row_id=None,
             text=text,
@@ -71,7 +84,7 @@ class CTkTree(CTk.CTkScrollableFrame):
             arrow_id=None,
             pos=-1,
             depth=depth,
-            parent=parent,
+            parent=parent or self._rootalias,
             children=[],
             numchildren=0,
             showchildren=showchildren,
@@ -79,48 +92,13 @@ class CTkTree(CTk.CTkScrollableFrame):
             drawn=False
         )
 
-    def create_row(self, parent: Literal["Root"] | IID, iid: IID | None = None, text: str | None = None, icon: str | None = None, do_draw: bool = True):
-
-        if parent == self._rootname:
-            parent = "Root"
-
-        if iid is None:
-            iid = self._gen_iid()
-
-        if iid in self._rows:
-            raise KeyError(f"{iid} exists already")
-
-        if text is None:
-            text = ""
-
-        newrow = self._new_row_dict(text, icon, parent)
-
-        self._rows[iid] = newrow
-        self._parent_row[iid] = parent
-
-        self._rows[parent]["children"].append(iid)
-
-        if self._rows[parent]["showchildren"]:
-            self._show_children(True, parent)
-
-        depth = 0
-        while parent != "RootEnd":
-            depth += 1
-            self._rows[parent]["numchildren"] += 1
-            parent = self._rows[parent]["parent"]
-
-        newrow["depth"] = depth
-
-        if do_draw:
-            self._generate_tree()
-
-    # @Profiler
     def _generate_tree(self):
         if len(self._rows) <= 1:
             return
         height = math.floor(self._itemheight)
-        RESERVE = 5 * height
+        RESERVE = 5
 
+        # Initialize the start and end in Rownumbers
         canvasstart = max(math.floor(self._parent_canvas.canvasy(0) / height) - RESERVE, 0)
         canvasend = canvasstart + math.ceil(self._apply_widget_scaling(self._parent_frame._current_height) / height) + RESERVE
         # print(canvasstart, canvasend, height)
@@ -311,9 +289,12 @@ class CTkTree(CTk.CTkScrollableFrame):
             row["arrow_id"] = arrow_id
 
         if not icon and len(row["children"]) > 0:
-            icon = "folder"
+            if showchildren:
+                icon = "ArrowDown"
+            else:
+                icon = "ArrowRight"
 
-        Shape = Shapes.Row(pos, self._indent, depth, visiblechildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._bg_color, font=self._font, icon=icon)
+        Shape = Shapes.Row(pos, self._indent, depth, visiblechildren, self._spacing, self._itemheight, self._rowwidth, text, self._text_color, self._cell_color, font=self._font, icon=icon)
         self._reconfigure_item(row_id, Shape.RowBackground)
         self._reconfigure_item(text_id, Shape.RowText)
         if icon:
@@ -378,7 +359,7 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         arrow_id = self._get_hovered(event, "Arrow")
         if arrow_id:
-            iid = self.get_row_from_id(row_id)
+            iid = self._iid_from_row_id[row_id]
             row = self._rows[iid]
             if iid:
                 self._show_children(not (row["showchildren"]), iid)
@@ -406,10 +387,10 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         if startpos < endpos:
             for pos in range(startpos + 1, endpos + 1, 1):
-                self.select(self._iid_from_pos[pos], call_function=False, add=True)
+                self.select(self._iid_from_pos[pos], call_command=False, add=True)
         elif startpos > endpos:
             for pos in range(startpos - 1, endpos - 1, -1):
-                self.select(self._iid_from_pos[pos], call_function=False, add=True)
+                self.select(self._iid_from_pos[pos], call_command=False, add=True)
         else:
             return
 
@@ -431,7 +412,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._corner_radius),
+                    "Shape": Shapes.Highlighter([0, 0, 0, 0], self._highlight_color, radius=self._cell_radius),
                     "hovering": 0
                     }
         else:
@@ -440,7 +421,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                     "NE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SW": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
                     "SE": self._parent_canvas.create_oval(0, 0, 0, 0, state="hidden"),
-                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._corner_radius),
+                    "Shape": Shapes.Selector([0, 0, 0, 0], self._selection_color, radius=self._cell_radius),
                     "hovering": 0
                     }
 
@@ -474,6 +455,9 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._reconfigure_special_row(highlighter)
         highlighter["hovering"] = row_id
         self._update_layers()
+        if self._hovercommand:
+            iid = self._iid_from_row_id[row_id]
+            self._hovercommand(iid)
 
     def _move_selector(self, row_id: RowId, add=False, move_canvas=False):
         pos = self._parent_canvas.coords(row_id)
@@ -488,7 +472,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         canvasstart = self._parent_canvas.canvasy(0)
         canvasend = self._parent_canvas.canvasy(self._apply_widget_scaling(self._parent_frame._current_height))
         if move_canvas and (not canvasstart < pos[1] < canvasend):
-            totalheigth = self._rows["Root"]["visiblechildren"]
+            totalheigth = self._rows[self._rootalias]["visiblechildren"]
             row = self._iid_from_row_id[row_id]
             self._parent_canvas.yview_moveto(max(self._rows[row]["pos"] - 1, 0) / totalheigth)
             self.update_idletasks()
@@ -515,51 +499,7 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         if selector:
             self._delete_highlighter(selector)
-
-    def select(self, iid: IID | None = None, row_id: RowId | None = None, call_function=True, add=False):
-
-        if iid:
-            if iid not in self._rows:
-                raise KeyError(f"iid: {iid} is not in rows")
-
-            self.unfold(iid)
-            row_id = self._rows[iid]["row_id"]
-
-        elif row_id:
-            iid = self.get_row_from_id(row_id)
-            self.unfold(iid)
-
-        else:
-            return self.selected
-
-        if add:
-            if iid in self.selected:
-                self.selected.remove(iid)
-                if row_id:
-                    self._unselect(row_id)
-                return
-            else:
-                self.selected.append(iid)
-        else:
-            self.selected = [iid]
-
-        if row_id:
-            self._move_selector(row_id, add=add, move_canvas=True)
-        if self._command and call_function:
-            self._command(iid)
-
-    def get_row_from_id(self, row_id: RowId) -> IID:
-        return self._iid_from_row_id[row_id]
-
-    def unfold(self, iid: IID):
-        parent = self._parent_row[iid]
-        iid_row = self._rows[iid]
-
-        while parent != "Root":
-            self._show_children(True, parent)
-            parent = self._parent_row[parent]
-
-        self._generate_tree()
+        self._delete_highlighter(self._row_highlighter)
 
     def _reconfigure_item(self, id: int, Shape: Template):
         self._parent_canvas.coords(id, Shape["coords"])
@@ -589,6 +529,341 @@ class CTkTree(CTk.CTkScrollableFrame):
         if self.selected:
             self._row_selector["Shape"].resize(event.width)
             self._reconfigure_special_row(self._row_selector)
+
+    def create_row(self, parent: Literal["Root"] | IID | int, iid: IID | int | None = None, text: str | None = None, icon: str | None = None, do_draw: bool = True):
+        """Creates a new row inside the tree. The row is placed after the last child of the selected parent
+
+        Args:
+            parent (Rootalias 'Root' | IID): The parent of the row. Use rootalias, defaults to "Root" on tree init, to place at topmost level
+            iid (IID | int, optional): The unique id of the row. Can be string or int that gets converted to str. Defaults to rising number.
+            text (str, optional): The shown text of the row. Defaults to no text.
+            icon (str, optional): The shown icon of the row based on icons.json or extensions.json or via ICONS or EXTENSIONS. Defaults to no icon unless, or arrow if it has children.
+            do_draw (bool, optional): Redraw the tree after creation. Use False when bulk importing. Defaults to True.
+
+        Raises:
+            KeyError: The iid already existing in the tree
+
+        Returns:
+            IID: The given iid to the row
+        """
+
+        if parent == self._rootalias or parent == "Root":
+            parent = self._rootalias
+
+        if iid is None:
+            iid = self._gen_iid()
+
+        parent = str(parent)
+        iid = str(iid)
+
+        if iid == self._rootalias:
+            raise ValueError(f"{iid} is the Root and cannot be created")
+
+        if iid in self._rows:
+            raise KeyError(f"{iid} exists already")
+
+        if text is None:
+            text = ""
+
+        newrow = self._new_row_dict(text, icon, parent)
+
+        self._rows[iid] = newrow
+        self._parent_row[iid] = parent
+
+        self._rows[parent]["children"].append(iid)
+
+        if self._rows[parent]["showchildren"]:
+            self._show_children(True, parent)
+
+        depth = 0
+        while parent != "RootEnd":
+            depth += 1
+            self._rows[parent]["numchildren"] += 1
+            parent = self._rows[parent]["parent"]
+
+        newrow["depth"] = depth
+
+        if do_draw:
+            self._generate_tree()
+
+        return iid
+
+    def delete_row(self, iid: IID):
+        """Deletes the row from the tree with all their children
+
+        Args:
+            iid (IID): The iid of the row
+
+        Raises:
+            KeyError: iid not existing inside the tree
+            ValueError: rootalias aka "Root" cannot be deleted
+        """
+
+        if iid == self._rootalias:
+            raise ValueError(f"{iid} is the Root and cannot be deleted")
+
+        if iid not in self._rows:
+            raise KeyError(f"{iid} does not exist")
+
+        row = self._rows[iid]
+        parent = row["parent"]
+        self._rows[parent]["children"].remove(iid)
+
+        def delete_children(iid):
+            for child in self._rows[iid]["children"]:
+                delete_children(child)
+                if child in self.selected:
+                    self.unselect(child)
+                self._hide_row(child)
+                self._rows.pop(child)
+
+        delete_children(iid)
+
+        while parent != "RootEnd":
+            self._rows[parent]["numchildren"] -= row["numchildren"] + 1
+            if self._rows[parent]["showchildren"]:
+                self._rows[parent]["visiblechildren"] -= row["visiblechildren"] + 1
+            parent = self._rows[parent]["parent"]
+
+
+        if row["row_id"]:
+            self._iid_from_row_id.pop(row["row_id"])
+        if iid in self.selected:
+            self.unselect(iid)
+        self._hide_row(iid)
+        self._rows.pop(iid)
+
+        self._generate_tree()
+
+    def configure_row(self, iid: IID, **kwargs):
+        if iid not in self._rows:
+            raise KeyError(f"{iid} does not exist")
+
+        if iid == self._rootalias:
+            raise ValueError(f"{iid} is the Root and cannot be modified")
+
+        row = self._rows[iid]
+        require_regen = False
+        if "text" in kwargs:
+            row["text"] = kwargs.pop("text")
+            self._draw_row(iid)
+
+        if "icon" in kwargs:
+            row["icon"] = kwargs.pop("icon")
+            self._draw_row(iid)
+
+        if "parent" in kwargs:
+            prevparent = row["parent"]
+            self._rows[prevparent]["children"].remove(iid)
+            row["parent"] = kwargs.pop("parent")
+            self._rows[row["parent"]]["children"].append(iid)
+            require_regen = True
+
+        if "showchildren" in kwargs:
+            self._show_children(kwargs.pop("showchildren"), iid)
+            require_regen = True
+
+        if len(kwargs) > 0:
+            raise ValueError(f"{list(kwargs.keys())} are not supported arguments. Look at the documentation for supported arguments.")
+
+        if require_regen:
+            self._generate_tree()
+
+    def cget_row(self, iid: IID, attribute_name: str):
+        if iid not in self._rows:
+            raise KeyError(f"{iid} does not exist")
+
+        row = self._rows[iid]
+        if "text" == attribute_name:
+            return row["text"]
+        elif "icon" == attribute_name:
+            return row["icon"]
+        elif "parent" == attribute_name:
+            return row["parent"]
+        elif "children" == attribute_name:
+            return row["children"]
+        elif "showchildren" == attribute_name:
+            return row["showchildren"]
+        elif "numchildren" == attribute_name:
+            return row["numchildren"]
+        elif "visiblechildren" == attribute_name:
+            return row["visiblechildren"]
+        else:
+            raise ValueError(f"{attribute_name} is not a supported argument")
+
+    def get_children(self, iid: IID):
+        """Returns the children of the row with the given iid
+
+        Args:
+            iid (IID): iid of the row
+
+        Raises:
+            KeyError: The iid does not exist
+
+        Returns:
+            list[IID]: The list of all the children. Can be empty
+        """
+        if iid not in self._rows:
+            raise KeyError(f"{iid} does not exist")
+
+        return self._rows[iid]["children"]
+
+    def select(self, iid: IID | None = None, row_id: RowId | None = None, call_command=True, add=False):
+        """Selects the row based on the given iid or row_id by adding it to self.selected and moving the selector. Returns the current selection. If Neither iid or row_id are given only returns current selection.
+
+        Args:
+            iid (IID, optional): The iid of the row. Defaults to None.
+            row_id (RowId, optional): The row_id of the row. Defaults to None.
+            call_command (bool, optional): Call the function that was supplied via command on init. Defaults to True.
+            add (bool, optional): True if the row should be added to selection, False if it replaces the selection. Defaults to False.
+
+        Raises:
+            KeyError: The iid does not exist
+
+        Returns:
+            list[IID]: The current selection
+        """
+
+        if iid:
+            if iid not in self._rows:
+                raise KeyError(f"iid: {iid} is not in rows")
+
+            self.unfold(iid)
+            row_id = self._rows[iid]["row_id"]
+
+        elif row_id:
+            iid = self._iid_from_row_id[row_id]
+            self.unfold(iid)
+
+        else:
+            return self.selected
+
+        if add:
+            if iid in self.selected:
+                self.selected.remove(iid)
+                if row_id:
+                    self._unselect(row_id)
+                return
+            else:
+                self.selected.append(iid)
+        else:
+            self.selected = [iid]
+
+        if row_id:
+            self._move_selector(row_id, add=add, move_canvas=True)
+        if self._command and call_command:
+            self._command(iid)
+        return self.selected
+
+    def unselect(self, iid: IID | Literal["*"]):
+        """Unselects the row with the provided iid. Use "*" to unselect all.
+
+        Args:
+            iid (IID | "*"): The iid of the row or "*" for all
+        """
+        if iid == "*":
+            for selection in self.selected:
+                row_id = self._rows[selection]["row_id"]
+                if row_id:
+                    self._unselect(row_id)
+            self.selected = []
+        elif iid in self.selected:
+            self.selected.remove(iid)
+            row_id = self._rows[iid]["row_id"]
+            if row_id:
+                self._unselect(row_id)
+
+        else:
+            raise KeyError(f"{iid} is not selected")
+
+    def unfold(self, iid: IID):
+        """Unfolds all the parent of the row with the iid
+
+        Args:
+            iid (IID): The iid of the row
+        """
+        parent = self._parent_row[iid]
+        iid_row = self._rows[iid]
+
+        while parent != self._rootalias:
+            self._show_children(True, parent)
+            parent = self._parent_row[parent]
+
+        self._generate_tree()
+
+    def configure(self, **kwargs):
+        require_regen = False
+        if "command" in kwargs:
+            self._command = kwargs.pop("command")
+
+        if "hovercommand" in kwargs:
+            self._hovercommand = kwargs.pop("hovercommand")
+
+        if "indent" in kwargs:
+            self._indent = kwargs.pop("indent")
+            require_regen = True
+
+        if "itemheight" in kwargs:
+            self._itemheight = kwargs.pop("itemheight")
+            require_regen = True
+
+        if "spacing" in kwargs:
+            self._spacing = kwargs.pop("spacing")
+            require_regen = True
+
+        if "font" in kwargs:
+            self._font = kwargs.pop("font")
+            require_regen = True
+
+        if "text_color" in kwargs:
+            self._text_color = kwargs.pop("text_color")
+            require_regen = True
+
+        if "highlight_color" in kwargs:
+            self._highlight_color = kwargs.pop("highlight_color")
+            require_regen = True
+
+        if "cell_color" in kwargs:
+            self._cell_color = kwargs.pop("cell_color")
+            require_regen = True
+
+        if "selection_color" in kwargs:
+            self._selection_color = kwargs.pop("selection_color")
+            require_regen = True
+
+        if "cell_radius" in kwargs:
+            self._cell_radius = kwargs.pop("cell_radius")
+            require_regen = True
+
+        super().configure(**kwargs)
+        if require_regen:
+            self._generate_tree()
+
+    def cget(self, attribute_name: str):
+        if attribute_name == "command":
+            return self._command
+        elif attribute_name == "hovercommand":
+            return self._hovercommand
+        elif attribute_name == "indent":
+            return self._indent
+        elif attribute_name == "itemheight":
+            return self._itemheight
+        elif attribute_name == "spacing":
+            return self._spacing
+        elif attribute_name == "font":
+            return self._font
+        elif attribute_name == "text_color":
+            return self._text_color
+        elif attribute_name == "highlight_color":
+            return self._highlight_color
+        elif attribute_name == "cell_color":
+            return self._cell_color
+        elif attribute_name == "selection_color":
+            return self._selection_color
+        elif attribute_name == "cell_radius":
+            return self._cell_radius
+        else:
+            return super().cget(attribute_name)
 
 
 if __name__ == "__main__":

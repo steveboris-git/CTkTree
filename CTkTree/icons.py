@@ -13,8 +13,12 @@ def _apply_appearance_mode(color):  # from Original CTk
 
 
 def _get_icons():
+    icons = {}
     with open(Path(__file__).parent / "icons" / "icons.json") as f:
-        return json.load(f)
+        content = json.load(f)
+        for icon in content:
+            icons[icon.lower()] = content[icon]
+        return icons
 
 
 def _get_extensions():
@@ -22,6 +26,7 @@ def _get_extensions():
     with open(Path(__file__).parent / "icons" / "extensions.json") as f:
         file = json.load(f)
         for ext, icondef in file["fileExtensions"].items():
+            ext = ext.lower()
             icon = file["iconDefinitions"][icondef]
             font = file["fonts"][icon["fontId"]]
             char = icon["fontCharacter"].replace("\\", "\\u").encode().decode("unicode_escape")
@@ -51,6 +56,7 @@ FONTS: dict[str, CTk.CTkFont] | None = None
 
 def translate_icon(icon: str):
     global FONTS
+    icon = icon.lower()
     if FONTS is None:
         FONTS = _get_fonts()
     if icon in EXTENSIONS:
