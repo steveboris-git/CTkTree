@@ -365,13 +365,13 @@ class CTkTree(CTk.CTkScrollableFrame):
                 self._generate_tree()
             return
 
-        self.select(row_id=row_id)
+        self.select(self._iid_from_row_id[row_id])
 
     def _check_add_select(self, event):
         row_id = self._get_hovered(event)
         if not row_id:
             return
-        self.select(row_id=row_id, add=True)
+        self.select(self._iid_from_row_id[row_id], add=True)
 
     def _check_multi_select(self, event):
         if not self.selected:
@@ -707,12 +707,11 @@ class CTkTree(CTk.CTkScrollableFrame):
 
         return self._rows[iid]["children"]
 
-    def select(self, iid: IID | None = None, row_id: RowId | None = None, call_command=True, add=False):
-        """Selects the row based on the given iid or row_id by adding it to self.selected and moving the selector. Returns the current selection. If Neither iid or row_id are given only returns current selection.
+    def select(self, iid: IID, call_command=True, add=False):
+        """Selects the row based on the given iid  by adding it to self.selected and moving the selector. Returns the current selection. If iid is not given only returns current selection.
 
         Args:
-            iid (IID, optional): The iid of the row. Defaults to None.
-            row_id (RowId, optional): The row_id of the row. Defaults to None.
+            iid (IID): The iid of the row.
             call_command (bool, optional): Call the function that was supplied via command on init. Defaults to True.
             add (bool, optional): True if the row should be added to selection, False if it replaces the selection. Defaults to False.
 
@@ -729,10 +728,6 @@ class CTkTree(CTk.CTkScrollableFrame):
 
             self.unfold(iid)
             row_id = self._rows[iid]["row_id"]
-
-        elif row_id:
-            iid = self._iid_from_row_id[row_id]
-            self.unfold(iid)
 
         else:
             return self.selected
