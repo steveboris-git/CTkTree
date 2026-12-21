@@ -4,7 +4,10 @@ A Scrollable list with foldable rows. Each row has an unique iid. Rows with chil
 <img width="1600" height="700" alt="CTkTree" src="https://github.com/user-attachments/assets/7a3c3fe4-6318-47c8-b3b6-23b731c28c0b"/>
 
 ## Installation
-Todo
+
+```bash
+pip install CTkTree
+```
 
 ## Usage
 ```python

@@ -1,6 +1,6 @@
 [project]
 name = "CTkTree"
-version = "1.0.1"
+version = "1.0.2"
 description = "A customtkinter widget that shows data in a foldable view"
 readme = "README.md"
 license = "MIT"
