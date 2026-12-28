@@ -226,3 +226,6 @@ __marimo__/
 
 # Temporary Files
 *.tmp
+
+# Dockerfile for testing Poetry
+Dockerfile
