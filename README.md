@@ -33,6 +33,7 @@ App.mainloop()
 - **.delete_row(iid)**: Deletes the row
 - **.configure_row(attribute=value, ...)**: Configures the attributes of the row
 - **.cget_row(attribute_name)**: Get the current value of the attribute of the row
+- **.generate_tree():** Regenerates the Tree. Only neede when creating rows with do_draw=False
 - **.get_children(iid)**: Get all children of the row as a list of iids
 - **.select(iid, call_command, add)**: Moves or adds the selection to the row. Jumps to selection if it is not visible
 - **.unselect(iid)**: Removes the selection from the row
@@ -57,6 +58,7 @@ App.mainloop()
 | selection_color | selected color, tuple: (light_color, dark_color) or single color |
 | row_radius | row corner radius in px |
 | rootalias | alias as str |
+| multi_row_selection          | bool             |
 | other parameters of CTkScrollableFrame | see [Official Documentation](https://customtkinter.tomschimansky.com/documentation/widgets/scrollableframe) |
 
 ### Row Arguments

@@ -56,12 +56,12 @@ def test_C():
             nonlocal selection
             selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
 
-        Tree._generate_tree()
+        Tree.generate_tree()
     gen()
     App.update()
     print(selection)
     Tree.select(str(selection))
-    Resetbutton = CTk.CTkButton(App, command=Tree._generate_tree)
+    Resetbutton = CTk.CTkButton(App, command=Tree.generate_tree)
     Resetbutton.grid(row=1, column=0)
     Slider = CTk.CTkSlider(App, command=Tree._parent_canvas.yview_moveto)
     Slider.grid(row=1, column=1)
@@ -123,7 +123,7 @@ def test_C_with_icons():
             nonlocal selection
             selection = f.read().splitlines()[random.randrange(number)].split(",,,")[0]
 
-        Tree._generate_tree()
+        Tree.generate_tree()
     gen()
     App.update()
     # Tree.select(selection)
@@ -137,8 +137,8 @@ def test_C_unfold(monkeypatch):
     # monkeypatch.setattr(CTkTree, "_draw_row", lambda self, row: print(row))
     Root = Path("C:/Users")
     Tree.grid(row=0, column=0, sticky="news")
-    profilerfunction = profiler.Profiler(CTkTree._generate_tree)
-    monkeypatch.setattr(CTkTree, "_generate_tree", profilerfunction)
+    profilerfunction = profiler.Profiler(CTkTree.generate_tree)
+    monkeypatch.setattr(CTkTree, "generate_tree", profilerfunction)
     App.grid_columnconfigure(0, weight=1)
     App.grid_rowconfigure(0, weight=1)
     cur = 0
@@ -185,8 +185,21 @@ def test_C_unfold(monkeypatch):
             if len(row["children"]) > 0:
                 Tree._show_children(True, iid)
 
-        Tree._generate_tree()
+        Tree.generate_tree()
     gen()
     App.update()
     # Tree.select(selection)
+    App.mainloop()
+
+
+def test_simple_list():
+    App = CTk.CTk()
+    App.geometry("1000x1000")
+    Tree = CTkTree(App)
+    Tree.grid(row=0, column=0, sticky="news")
+    Tree.rowconfigure(0, weight=1)
+    Tree.columnconfigure(0, weight=1)
+    for i in range(100):
+        Tree.create_row("Root", i, str(i), do_draw=False)
+    Tree.generate_tree()
     App.mainloop()

@@ -26,6 +26,7 @@ class CTkTree(CTk.CTkScrollableFrame):
                  row_radius: int | None = None,
 
                  rootalias: str = "Root",
+                 multi_row_selection: bool = True,
                  **kwargs
                  ):
         super().__init__(master, **kwargs)
@@ -37,6 +38,7 @@ class CTkTree(CTk.CTkScrollableFrame):
         self._command = command
         self._hovercommand = hovercommand
         self._rootalias = rootalias
+        self._multi_row_selection = multi_row_selection
         self._font = font if font else CTk.CTkFont(size=15)
         self._text_color = self._apply_appearance_mode(text_color if text_color else CTk.ThemeManager.theme["CTkLabel"]["text_color"])
         self._highlight_color = self._apply_appearance_mode(highlight_color if highlight_color else CTk.ThemeManager.theme["CTkFrame"]["top_fg_color"])
@@ -368,12 +370,14 @@ class CTkTree(CTk.CTkScrollableFrame):
         self.select(self._iid_from_row_id[row_id])
 
     def _check_add_select(self, event):
+        if not self._multi_row_selection:
+            return
         row_id = self._get_hovered(event)
         if not row_id:
             return
         self.select(self._iid_from_row_id[row_id], add=True)
 
-    def _check_multi_select(self, event):
+    def _check_multi_select(self, event):  # Unused
         if not self.selected:
             return
         start = self.selected[-1]
@@ -468,6 +472,8 @@ class CTkTree(CTk.CTkScrollableFrame):
             selector = self._row_selector
             for sel in self._multi_row_selectors:
                 self._delete_highlighter(sel)
+            self._multi_row_selectors = []
+
         canvasstart = self._parent_canvas.canvasy(0)
         canvasend = self._parent_canvas.canvasy(self._apply_widget_scaling(self._parent_frame._current_height))
         if move_canvas and (not canvasstart < pos[1] < canvasend):
@@ -489,16 +495,18 @@ class CTkTree(CTk.CTkScrollableFrame):
             selector = self._row_selector
             if len(self._multi_row_selectors) > 0:
                 self._row_selector = self._multi_row_selectors[0]
+                self._multi_row_selectors.remove(self._row_selector)
             else:
                 self._row_selector = self._new_highlighter(False)
         else:
             for sel in self._multi_row_selectors:
                 if sel["hovering"] == row_id:
                     selector = sel
+                    self._multi_row_selectors.remove(sel)
+                    break
 
         if selector:
             self._delete_highlighter(selector)
-        self._delete_highlighter(self._row_highlighter)
 
     def _reconfigure_item(self, id: int, Shape: Template):
         self._parent_canvas.coords(id, Shape["coords"])
@@ -624,7 +632,6 @@ class CTkTree(CTk.CTkScrollableFrame):
                 self._rows[parent]["visiblechildren"] -= row["visiblechildren"] + 1
             parent = self._rows[parent]["parent"]
 
-
         if row["row_id"]:
             self._iid_from_row_id.pop(row["row_id"])
         if iid in self.selected:
@@ -689,6 +696,11 @@ class CTkTree(CTk.CTkScrollableFrame):
             return row["visiblechildren"]
         else:
             raise ValueError(f"{attribute_name} is not a supported argument")
+
+    def generate_tree(self):
+        """A way to manually regenerate the tree. Only useful when creating rows with do_draw=False
+        """
+        self._generate_tree()
 
     def get_children(self, iid: IID):
         """Returns the children of the row with the given iid
@@ -829,6 +841,9 @@ class CTkTree(CTk.CTkScrollableFrame):
             self._row_radius = kwargs.pop("row_radius")
             require_regen = True
 
+        if "multi_row_selection" in kwargs:
+            self._multi_row_selection = kwargs.pop("multi_row_selection")
+
         super().configure(**kwargs)
         if require_regen:
             self._generate_tree()
@@ -856,6 +871,8 @@ class CTkTree(CTk.CTkScrollableFrame):
             return self._selection_color
         elif attribute_name == "cell_radius":
             return self._row_radius
+        elif attribute_name == "multi_row_selection":
+            return self._multi_row_selection
         else:
             return super().cget(attribute_name)
 
